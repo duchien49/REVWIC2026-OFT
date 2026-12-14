@@ -1,0 +1,14 @@
+flowchart LR
+  D[IoT Simulator / Lab Device] -->|MQTT over IP| B[MQTT Broker / PEP]
+  C[5G real / simulated / mock context] -. transport/context only .-> D
+  B -->|authn/authz HTTP POST| API[FastAPI: Registry + Policy Engine]
+  API <--> DB[(SQLite first, PostgreSQL later)]
+  B -->|telemetry metadata| MON[Behaviour Monitor]
+  MON --> DB
+  API -->|decision allow/deny| B
+  B -->|enforcement| D
+  UI[React + Vite Dashboard] -->|admin/query API| API
+  MON --> AL[Alert Manager]
+  AL --> DB
+  API --> AUD[Audit Log]
+  AUD --> DB

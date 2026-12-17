@@ -1,64 +1,73 @@
-# 01 — Kế hoạch, đầu ra và mốc bàn giao
+# 01 — Kế hoạch nước rút 17–31/12/2026
 
-**Cửa sổ hiện tại:** 14–31/12/2026, còn 17 ngày đến hạn sơ loại 31/12. Website REV WIC công bố hồ sơ tối đa 5 trang; demo/PoC không bắt buộc ở sơ loại và chiếm 5 điểm [R01]. Ưu tiên problem/user evidence, 5G rationale, feasibility/ethics và hồ sơ; PoC nhỏ làm song song nếu không gây trễ.
+**Cập nhật theo ngày 17/12/2026: còn 14 ngày đến hạn nhận hồ sơ 31/12.** Website REV WIC cho phép hồ sơ dùng dữ liệu công khai/tổng hợp/mẫu và không bắt buộc có sản phẩm hoàn chỉnh ở vòng sơ loại; bản thuyết minh tối đa 5 trang [R01]. Vì vậy, bàn giao ưu tiên là proposal có nguồn, evidence trung thực, kiến trúc và lộ trình kiểm chứng.
 
-## 1. Tiêu chí hoàn thành trước khi nộp
+### Chốt công việc Hiền Đức đến hạn 17/12
 
-- [ ] Xác minh biểu mẫu, giới hạn trang/định dạng, tên đội/thành viên và thông báo mới.
-- [ ] Chọn một use case hẹp; giải thích lý do xét 5G/5G riêng và đối chứng phù hợp.
-- [ ] Cố gắng 3–8 cuộc trao đổi khám phá; nếu không tiếp cận được, ghi trung thực và lập kế hoạch xác minh.
-- [ ] Ghi consent, ẩn danh; không đưa bí mật hoặc định danh không cần thiết vào hồ sơ.
-- [ ] Có threat boundary, architecture/data flow, một scenario normal và ít nhất ba vi phạm policy.
-- [ ] Đối chiếu giải pháp thay thế, không tuyên bố “chưa có giải pháp”.
-- [ ] Bản thuyết minh tối đa 5 trang theo mẫu, claim có nguồn.
-- [ ] Roadmap 30–90 ngày, risks, ethics, nhu cầu lab/cố vấn, fallback nếu thiếu 5G access.
-- [ ] Nộp sớm khi đủ điều kiện; giữ bản cuối và receipt.
-
-## 2. Kế hoạch ngày
-
-| Ngày | Trọng tâm | Owner | Bàn giao |
-|---|---|---|---|
-| 14/12 | Freeze đội hình/rubric; backlog | Hiền Đức | RACI, checklist, câu hỏi thiếu |
-| 15/12 | Chọn giả thuyết/user; mời phỏng vấn; đọc nền | Hiền Đức; M3/M4 hỗ trợ | Interview guide, contact log, matrix |
-| 16–17/12 | Trao đổi chuyên gia/người dùng; chọn use case | Cả nhóm | Ghi chú ẩn danh, evidence table |
-| 18/12 | Chốt 5G rationale, so sánh, RQ | Hiền Đức | Problem statement v1, comparison, RQ |
-| 19/12 | Kiến trúc/API/broker spike | Hiền Đức + Nguyễn Trọng | Architecture, broker decision record |
-| 20–21/12 | Viết hồ sơ; PoC hẹp nếu sẵn sàng | Hiền Đức; M3 | Proposal draft, evidence nếu đã chạy |
-| 22–23/12 | Impact/inclusion/sustainability/ethics review | Cả nhóm | Evidence gaps, ethics note |
-| 24–25/12 | Tích hợp và rà claim/citation | Hiền Đức; cả nhóm review | Proposal v0.8, citation audit |
-| 26–27/12 | Chấm thử theo rubric, sửa narrative | Cả nhóm | Scorecard, proposal v0.9 |
-| 28/12 | Thể thức, trang, roadmap, risk review | Hiền Đức | Candidate v1.0 |
-| 29/12 | Đối chiếu thông báo, chốt bản | Hiền Đức | Frozen submission |
-| 30/12 | Nộp nếu hệ thống nhận; giữ receipt | Hiền Đức | Receipt |
-| 31/12 | Buffer theo hướng dẫn BTC | Hiền Đức | Receipt cuối nếu cần |
-
-M3/M4 có thể hỗ trợ liên hệ/nguồn công khai; Hiền Đức chịu trách nhiệm tổng hợp claim. Không biến giả định thành evidence nếu thiếu phỏng vấn.
-
-## 3. Roadmap có điều kiện sau sơ loại
-
-Mốc sau trên website cuộc thi là dự kiến; kiểm tra lại với BTC [R01].
-
-| Thời gian | Mục tiêu | Bàn giao |
+| Việc trong kế hoạch | Trạng thái trong bộ hồ sơ | Việc còn lại của Hiền Đức |
 |---|---|---|
-| 12–18/01/2027 | Xác nhận cố vấn, freeze testbed/threat model | Setup tái lập, decision log |
-| 19–31/01 | Identity, registry, broker authn/authz hoặc ACL sync | Allow/deny scenarios, audit |
-| 01–10/02 | Event pipeline, rules, alert explanation | Synthetic dataset, rule spec |
-| 11–17/02 | So sánh static ACL/CellGuard, đo metrics/overhead | Report, raw data, limits |
-| 18–23/02 | Tích hợp và demo script | Release candidate |
-| 24–26/02 | Diễn tập pitch/Q&A | Package bán kết |
-| 27/02 dự kiến | Bán kết | Theo thông báo BTC |
-| 27/03 dự kiến | Chung kết nếu được chọn | Theo thông báo BTC |
+| Đọc/đối chiếu rubric sơ loại | Đã rà các tiêu chí và trọng số trong trang chính thức; đã ánh xạ trong rubric traceability [R01] | Kiểm tra lại biểu mẫu/portal khi điền và trước khi nộp |
+| Chốt use case giả thuyết | Đã chốt **AGV/gateway gửi telemetry MQTT chỉ đọc**, không có lệnh điều khiển; giả thuyết nhu cầu vẫn chưa xác nhận | Xin M3/M4 rà tính khả thi và phản biện giả định |
+| Phân chia M1/M2, M3, M4 | Đã đồng bộ theo nhóm hiện tại: Hiền Đức M1+M2, Nguyễn Trọng M3, Quốc Vinh M4 | Xác nhận lại với hai thành viên và thống nhất đầu ra họ nhận |
+| Liên hệ người có kinh nghiệm để discovery | Đã soạn thư mời, câu hỏi trung tính, consent và form ghi chú tại [kế hoạch outreach](../04_Nghien_cuu/04_Outreach_Plan_va_Mau_phong_van.md) | **Chưa gửi/chưa phỏng vấn trong workspace.** Chọn người phù hợp và gửi thật; ghi trạng thái dù có/không phản hồi. Không ghi kết quả thay cho người tham gia. |
 
-## 4. Cấu trúc hồ sơ 5 trang — gợi ý
+Rubric sơ loại trên trang REV WIC hiện nêu 8 tiêu chí (tổng 100 điểm), trong đó demo/PoC 5 điểm; thông báo nêu demo/PoC không bắt buộc ở sơ loại. Trang chính thức cũng cho phép dữ liệu công khai, tổng hợp hoặc mẫu nếu khai báo loại dữ liệu. Hạn nhận hồ sơ là 31/12/2026 [R01]. Những chi tiết này đã được kiểm tra lại ngày 17/12; trước khi nộp cần đối chiếu bản thể lệ/biểu mẫu tải từ BTC.
 
-1. Tên, đội/người dùng, tóm tắt và value proposition.
-2. Bối cảnh Việt Nam, vấn đề, user evidence, khoảng trống.
-3. Giải pháp, kiến trúc, dữ liệu và trust boundary.
-4. Vai trò 5G, đối chứng, giới hạn, khác biệt.
-5. Kiểm chứng, metric, ethics/risks, impact và roadmap 30–90 ngày.
+## 1. Trạng thái xuất phát
 
-Mẫu/điều lệ BTC được ưu tiên nếu khác [R01].
+Bộ hồ sơ hiện có kế hoạch, lý thuyết, nguồn, kiến trúc tham chiếu, rubric, interview guide và role guides. Chưa có trong thư mục deliverables: proposal cuối, interview notes, prototype source, kết quả kiểm thử hoặc submission receipt. Nhóm cần cập nhật trạng thái nếu đã hoàn thành các việc này bên ngoài workspace; không tự đánh dấu Done.
 
-## 5. Definition of Done
+## 2. Ưu tiên theo rubric vòng 1
 
-Mỗi issue ghi mục tiêu, owner, reviewer, hạn, phụ thuộc và tiêu chí nghiệm thu. Tài liệu có trạng thái Draft/Review/Approved và ngày. Việc hoàn tất khi artifact được lưu, có evidence hoặc ghi rõ chưa kiểm chứng, và reviewer đã đọc. Vì trưởng nhóm kiêm hai vai, M3/M4 bàn giao summary/evidence ở dạng dùng ngay.
+| Tiêu chí công bố | Điểm | Bàn giao chứng minh |
+|---|---:|---|
+| Vấn đề và bối cảnh Việt Nam | 15 | Problem statement + nguồn bối cảnh, giới hạn claim |
+| Người dùng và bằng chứng | 15 | User profile, evidence log; phân biệt phỏng vấn với nguồn công khai |
+| Tác động, hòa nhập, bền vững | 15 | Beneficiary/risk/accessibility/sustainability hypothesis + cách đo |
+| Giải pháp kỹ thuật và fit 5G | 15 | Kiến trúc, use case, so sánh transport, ranh giới 5G |
+| Sáng tạo/nguyên bản | 15 | Related-work/market comparison và contribution hẹp |
+| Đạo đức, an toàn, AI có trách nhiệm | 10 | Data/consent/safety/IP/AI declaration |
+| Kế hoạch, trình bày, phản biện | 10 | Roadmap 30–90 ngày, risk, Q&A |
+| Demo/PoC | 5 | Nếu có; không bắt buộc ở sơ loại |
+
+Rubric và yêu cầu cần đối chiếu lại biểu mẫu chính thức trước khi nộp [R01].
+
+## 3. Kế hoạch từng ngày
+
+| Ngày | Owner | Đầu ra | Gate |
+|---|---|---|---|
+| 17/12 | Hiền Đức | Rubric, giả thuyết use case và phân công đã được ghi; mẫu liên hệ/phỏng vấn sẵn sàng | Mời phỏng vấn chỉ được đánh dấu hoàn tất sau khi thực sự gửi; không ghi kết quả chưa có |
+| 18/12 | Hiền Đức + M3 | Problem statement v1; chốt topic/device scenario; kiểm tra ranh giới 5G | Scope chỉ còn MQTT + identity + topic policy + rule alert |
+| 19/12 | M3 + Hiền Đức | Broker spike/ADR; API contract; evidence table v1 | Quyết định broker hoặc ghi conditional/fallback rõ |
+| 20/12 | Hiền Đức | Proposal v0.5 theo 5 trang; RACI/roadmap | Mọi section rubric có nội dung |
+| 21–22/12 | Cả nhóm | Phỏng vấn nếu tiếp cận được; user evidence; impact/safety review | Nếu không phỏng vấn, dùng public/synthetic và nêu giới hạn |
+| 23/12 | M4 + M3 | Kịch bản demo/mô phỏng và expected outcomes; prototype chỉ nếu đã sẵn | Không để PoC kéo trễ hồ sơ |
+| 24/12 | Hiền Đức | Proposal v0.8; related-work comparison; references | Claim có nguồn hoặc nhãn giả thuyết |
+| 25/12 | M3/M4 review | Architecture/API/acceptance review | Tìm fail-open, claims vượt khả năng |
+| 26/12 | Cả nhóm | Chấm thử rubric; sửa phần yếu | Mỗi tiêu chí có evidence |
+| 27–28/12 | Hiền Đức | Proposal v0.9, ethics/IP/AI declaration, language edit | Nội dung theo đúng mẫu |
+| 29/12 | Cả nhóm | Review cuối, citation/link audit, check thành viên | Khóa nội dung |
+| 30/12 | Hiền Đức | Nộp khi portal sẵn sàng; giữ receipt/bản đã gửi | Submission package lưu lại |
+| 31/12 | Hiền Đức | Buffer theo hướng dẫn BTC | Chỉ sửa lỗi nộp |
+
+## 4. Roadmap 30–90 ngày nếu vào vòng sau
+
+| Giai đoạn | Owner chính | Bàn giao/đánh giá |
+|---|---|---|
+| Ngày 1–14 | Cả nhóm | Xác nhận yêu cầu cố vấn, user discovery, freeze requirements/threat model |
+| Ngày 15–30 | Nguyễn Trọng | Device registry, policy service, broker integration; publish/subscribe allow/deny |
+| Ngày 15–30 | Quốc Vinh | Simulator có nhãn, dashboard status/alert/audit |
+| Ngày 31–50 | M3 + M4 | Rule-based behavior monitor, audit completeness, repeatable scenarios |
+| Ngày 51–70 | Cả nhóm | Static ACL baseline; đo correctness, precision/recall/FPR, latency, overhead |
+| Ngày 71–90 | Hiền Đức + cả nhóm | Hardening, limitations, demo, final report và Q&A |
+
+Tất cả mốc sau 31/12 phụ thuộc lịch BTC/cố vấn; cập nhật khi có thông báo chính thức [R01].
+
+## 5. Definition of Done cho hồ sơ
+
+- Nêu rõ hiện trạng evidence và dữ liệu synthetic/public.
+- Problem statement không khẳng định user pain chưa kiểm chứng.
+- 5G có use-case rationale, đối chứng và giới hạn.
+- Có contribution hẹp, liên quan solutions table.
+- Có architecture/data flow, risks, ethics, owner và roadmap.
+- Thể thức đúng mẫu, tối đa 5 trang; lưu receipt.

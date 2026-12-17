@@ -1,0 +1,22 @@
+# Evidence Register — claim, nguồn và giới hạn
+
+**Ngày rà soát:** 17/12/2026. Mục này phân biệt nguồn bối cảnh công khai với xác nhận người dùng. Không có interview record trong deliverables hiện tại.
+
+| ID | Claim dự kiến | Evidence/source | Loại | Điều nguồn hỗ trợ | Điều nguồn không hỗ trợ | Trạng thái |
+|---|---|---|---|---|---|---|
+| E01 | 5G Private đã có ví dụ triển khai công nghiệp ở Việt Nam | Viettel High Tech/Toshiba [R12] | Provider press release | Một dự án và các thông số do provider công bố | Không chứng minh nhu cầu/security gap của toàn ngành; không kiểm định độc lập | Được dùng có giới hạn |
+| E02 | Device identification/access control là mối quan tâm trong IoT cybersecurity | NISTIR 8259A [R04] | NIST publication | Baseline capability groups cần xem xét | Không chứng minh từng nhà máy thiếu capability | Theory baseline |
+| E03 | 5G System có security architecture riêng | 3GPP TS 33.501 [R05] | Standard | 5G security procedures/architecture | Không chứng minh app/MQTT device authorization được giải quyết hoàn toàn | Theory boundary |
+| E04 | Commercial OT/IoT platforms đã công bố visibility/anomaly capabilities | Product docs [R38–R41] | Vendor claims | Prior art/product feature positioning | Không phải benchmark độc lập, không so hiệu năng | Related-work context |
+| E05 | MQTT broker can enforce publish/subscribe policies | OASIS + broker docs [R14, R17–R20] | Standard/vendor docs | Protocol and documented broker features | Không chứng minh CellGuard integration đã chạy | Feasibility source |
+| E06 | Người vận hành gặp pain point cụ thể về inventory/topic access/anomaly | Interview records | Primary evidence | Chỉ các participants đã trao đổi, trong bối cảnh cụ thể | Không suy rộng mẫu nhỏ thành thị trường | **Chưa có trong workspace; cần điền nếu nhóm thực hiện** |
+| E07 | Rule-based CellGuard cải thiện detection so với ACL | Controlled experiments | Project result | Chỉ scenarios/configurations đã chạy | Không khái quát production/attacks | **Chưa đo** |
+
+## Evidence quality rules
+
+1. Mỗi statement trong proposal có E-ID hoặc citation.
+2. Nguồn provider/vendor phải được ghi đúng loại; dùng “nhà cung cấp công bố”.
+3. Source standard có thể xác lập requirement/layer, không xác lập prevalence của pain point.
+4. Interview quotes chỉ dùng với permission rõ; không ghi tên nếu không cần.
+5. Test results phải liên kết run id, commit, config, scenario label và raw data.
+6. Claim chưa đủ evidence được chuyển thành question/hypothesis/next step.

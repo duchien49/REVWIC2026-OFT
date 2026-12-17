@@ -28,7 +28,7 @@ Ghi participant code, vai trò chung, ngày, consent, câu hỏi, theme, quote n
 
 ### 4. Research questions và claim
 
-Problem statement mô tả user/task/obstacle có evidence, không nhét giải pháp vào định nghĩa vấn đề. RQ cần quan sát/đo được trong scope; tham khảo [câu hỏi nghiên cứu](../../../../00_Tong_quan/00_Kiem_duyet_va_pham_vi.md).
+Problem statement mô tả user/task/obstacle có evidence, không nhét giải pháp vào định nghĩa vấn đề. RQ cần quan sát/đo được trong scope; dùng [literature review và question matrix M1/M2](../../../../04_Nghien_cuu/03_M1_M2_Literature_Review_va_Question_Matrix.md) làm bản hiện hành.
 
 Mỗi claim cần evidence loại phù hợp: tiêu chuẩn, tài liệu chính thức, vendor self-report, paper đã đọc, interview hoặc lab result. Dùng động từ chính xác: “quy định”, “tài liệu mô tả”, “người tham gia cho biết”, “trong lab đo được”.
 

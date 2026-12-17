@@ -1,12 +1,12 @@
 # Danh mục tài liệu tham khảo và nguồn kiểm chứng
 
-**Ngày kiểm tra liên kết/metadata: 14/12/2026.** Mã [Rxx] được dùng trong bộ tài liệu. Với trang động, ghi ngày truy cập; khi dùng tiêu chuẩn, ghi release/version và section sau khi mở văn bản.
+**Ngày lập danh mục: 14/12/2026; rà soát lại ngày 17/12/2026.** Mã [Rxx] được dùng trong bộ tài liệu. Trang REV WIC được kiểm tra lại để xác nhận hạn 31/12, rubric, giới hạn 5 trang và yêu cầu về dữ liệu/demo; EMQX authorization/failure behavior cũng được rà lại. Với trang động, ghi ngày truy cập; khi dùng tiêu chuẩn, ghi release/version và section sau khi mở văn bản.
 
 ## A. Cuộc thi, nghiên cứu, 5G và an ninh
 
 | Mã | Nguồn | Loại và cách sử dụng |
 |---|---|---|
-| <a id="r01"></a>R01 | [REV WIC 2026 — trang chính thức](https://revwic.vn/) | BTC: lịch, đội 2–5 sinh viên, hồ sơ tối đa 5 trang, rubric, demo không bắt buộc sơ loại, hạn nhận hồ sơ. Kiểm tra lại trước nộp. |
+| <a id="r01"></a>R01 | [REV WIC 2026 — trang chính thức](https://revwic.vn/) và [tin tức BTC](https://revwic.vn/tin-tuc) | BTC: hạn nhận hồ sơ 31/12/2026; hồ sơ tối đa 5 trang; rubric sơ loại; demo/PoC không bắt buộc; dữ liệu công khai/tổng hợp/mẫu được chấp nhận nếu khai báo. Đã kiểm tra 17/12/2026; đối chiếu thể lệ/biểu mẫu tải chính thức trước khi nộp. |
 | <a id="r02"></a>R02 | [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) | NIST guidance về PE/PA/PEP và ZTA. |
 | <a id="r03"></a>R03 | [NISTIR 8259 Series](https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program/nistir-8259-series) | Trang tập hợp tài liệu an ninh IoT; kiểm tra phiên bản cụ thể. |
 | <a id="r04"></a>R04 | [NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline](https://www.nist.gov/publications/iot-device-cybersecurity-capability-core-baseline) | NIST IoT capabilities; tham khảo yêu cầu, không nhất thiết triển khai hết MVP. |
@@ -28,7 +28,7 @@
 | <a id="r15"></a>R15 | [Eclipse Paho MQTT Python docs](https://eclipse.dev/paho/clients/python/docs/) | Client lifecycle, network loop, publish/subscribe. |
 | <a id="r16"></a>R16 | [EMQX HTTP Authentication](https://docs.emqx.com/en/emqx/latest/guides/access-control/authn/http.html) | Tài liệu EMQX Enterprise về authn; kiểm tra edition/version. |
 | <a id="r17"></a>R17 | [EMQX HTTP Authorization](https://docs.emqx.com/en/emqx/latest/guides/access-control/authz/http.html) | Enterprise docs; allow/deny/ignore và HTTP errors. |
-| <a id="r18"></a>R18 | [EMQX Authorization chain](https://docs.emqx.com/en/emqx/latest/guides/access-control/authz/authz.html) | Enterprise docs; chain/no-match/ACL. |
+| <a id="r18"></a>R18 | [EMQX Authorization chain](https://docs.emqx.com/en/emqx/latest/guides/access-control/authz/authz.html) | Enterprise docs; chain, no-match, backend failure, cache và active subscriptions. |
 | <a id="r19"></a>R19 | [EMQX License FAQ](https://www.emqx.com/en/content/license-faq) | Kiểm tra edition/license; không thay license của release thực tế. |
 | <a id="r20"></a>R20 | [Mosquitto Dynamic Security](https://mosquitto.org/documentation/dynamic-security/) | Clients/groups/roles/ACL runtime. |
 | <a id="r21"></a>R21 | [FastAPI First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/) | Framework API và docs local. |

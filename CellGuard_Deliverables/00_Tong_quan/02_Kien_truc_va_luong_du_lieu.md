@@ -123,3 +123,10 @@ Lưu broker/version/edition/license; authn/authz hỗ trợ; mapping fields/acti
 - Open5GS/UERANSIM là testbed phần mềm nếu cấu hình đúng, không phải radio thương mại [R34–R35].
 - Chạy Ethernet/Wi-Fi chỉ chứng minh logic MQTT/CellGuard trong cấu hình IP đó.
 - Chạy qua 5G mà không có API/context nhà mạng thì mô tả là “chạy qua kết nối 5G”, không phải “tích hợp bảo mật 5G Core”.
+## Cập nhật broker theo tài liệu EMQX rà soát ngày 17/12/2026
+
+- Từ EMQX 6.0, no-match mặc định được đổi sang deny; trước đó mặc định có thể khác. Luôn cấu hình và kiểm tra rõ.
+- Từ EMQX 6.3.3, authorization.ignore_backend_failures phụ thuộc security profile; legacy có thể tiếp tục authorizer kế tiếp, hardened deny. Các bản trước khác về setting/default. Chọn explicit behavior theo version đang cài [R18].
+- deny_action mặc định ignore: request bị bỏ im lặng; chọn disconnect nếu phù hợp và chấp nhận ảnh hưởng client hợp lệ. Đây là cách phản hồi sau một decision deny, khác với quyết định allow/deny.
+- Cache có thể giữ kết quả cũ. Thay policy không tự thu hồi subscription đã được thiết lập hoặc session persistent; revoke cần clear/disconnect/delete session theo hành vi broker/version [R18].
+- Vì vậy, “fail-closed” chỉ được ghi sau khi thử backend 500/timeout/no-match, policy revoke khi client đang subscribe, client reconnect/persistent session và broker logs.

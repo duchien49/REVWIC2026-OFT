@@ -1,0 +1,39 @@
+{
+  "name": "cellguard-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev": "next dev src/backend --hostname 127.0.0.1",
+    "build": "next build src/backend",
+    "start": "next start src/backend --hostname 127.0.0.1",
+    "typecheck": "tsc -p src/backend --noEmit",
+    "format:check": "prettier --check \"src/{backend/{app,src,tests},client,frontend}/**/*.{ts,tsx,css}\" \"config/*.ts\" \"scripts/*.ts\"",
+    "test": "tsx --test src/backend/tests/unit/*.test.ts src/backend/tests/integration/*.test.ts src/frontend/tests/*.test.ts",
+    "test:e2e": "playwright test --config config/playwright.config.ts",
+    "demo": "tsx scripts/demo.ts"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "5.3.1",
+    "@fontsource/patrick-hand": "5.3.1",
+    "aedes": "2.1.0",
+    "lucide-react": "1.94.0",
+    "mqtt": "5.18.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3"
+  }
+}

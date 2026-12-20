@@ -1,6 +1,6 @@
 # ⚠ Bản nháp lịch sử — đã được thay thế
 
-**Không dùng nội dung phía dưới để nộp:** bản này được viết trước khi repository demo hiện tại được kiểm tra và còn nhắc Python/Paho/FastAPI/Vite hoặc broker chưa chốt. Dùng bản Markdown hiện hành tại [07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md](../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md), đã cập nhật theo code Next.js/MQTT.js/Aedes và nguồn Việt Nam.
+**Tài liệu lưu trữ:** bản này được viết trước khi repository demo hiện tại được kiểm tra và còn nhắc Python/Paho/FastAPI/Vite hoặc broker chưa chốt. Bản thuyết minh nghiên cứu hiện hành nằm tại [07_Ho_so_du_thi/01_Thuyet_minh_y_tuong.md](../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong.md), đã cập nhật theo code Next.js/MQTT.js/Aedes và nguồn Việt Nam.
 
 # CELLGUARD 5G — Bản thuyết minh ý tưởng dự thảo (archived)
 

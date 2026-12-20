@@ -312,8 +312,8 @@ export function Dialogs(ctx: Props) {
           </button>
         )}
       {current.kind === 'evidence' && (
-        <button className="secondary" onClick={() => open({ kind: 'device', id: current.deviceId })}>
-          Quản lý {current.deviceId}
+        <button className="secondary" onClick={() => open({ kind: 'device', id: current.alert.deviceId })}>
+          Quản lý {current.alert.deviceId}
         </button>
       )}
       {current.kind === 'device' && (

@@ -1,5 +1,7 @@
 # Hiền Đức — Trưởng nhóm, M1 + M2
 
+**Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH). **Đề tài:** CellGuard — an ninh mạng và kỹ thuật dữ liệu cho IIoT trong bối cảnh 5G riêng.
+
 Bạn đảm nhiệm Project Lead/Systems coordination (M1) và Security/Research Lead (M2) do nhóm hiện có ba người. Mục tiêu là giữ hướng nghiên cứu và chất lượng hồ sơ, đồng thời chia evidence/test artifact cho Nguyễn Trọng và Quốc Vinh.
 
 ## Học theo thứ tự
@@ -16,10 +18,10 @@ Bạn đảm nhiệm Project Lead/Systems coordination (M1) và Security/Researc
 - [Kế hoạch outreach, lời mời và interview guide](../../04_Nghien_cuu/04_Outreach_Plan_va_Mau_phong_van.md)
 - [Rubric traceability](../../03_So_khao/01_Rubric_traceability.md)
 - [Bối cảnh thị trường Việt Nam và sổ bằng chứng](../../04_Nghien_cuu/05_Vietnam_5G_IIoT_Market_and_Evidence.md)
-- [Bản nháp thuyết minh Markdown](../../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md)
+- [Thuyết minh nghiên cứu Markdown](../../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong.md)
 - [Checklist hồ sơ](../../07_Ho_so_du_thi/02_Submission_Checklist.md)
 
-Mẫu liên hệ đã soạn, nhưng chỉ Hiền Đức mới có thể xác nhận rằng tin đã gửi và consent/evidence đã thu thập. Hồ sơ vẫn thiếu xác nhận primary user evidence, trường/chủ đề portal, member contribution và submission receipt.
+Mẫu liên hệ đã soạn, nhưng chỉ Hiền Đức mới có thể xác nhận rằng tin đã gửi và consent/evidence đã thu thập. Hồ sơ vẫn cần xác nhận primary user evidence, thông tin đăng ký trên portal, member contribution và submission receipt.
 
 ## Ưu tiên đến 31/12
 

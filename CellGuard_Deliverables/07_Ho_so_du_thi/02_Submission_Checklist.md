@@ -1,18 +1,20 @@
 # Checklist hồ sơ REV WIC-2026
 
-**Nguồn đối chiếu:** trang REV WIC chính thức, rà soát 19/12/2026 [R01](../03_So_khao/02_References/Reference_Register.md#r01). Kiểm tra lại ngay trước khi điền và nộp vì portal/thể lệ có thể được cập nhật.
+**Đội:** Team 04 · **Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH) · **Lĩnh vực CellGuard:** An ninh mạng và kỹ thuật dữ liệu cho IIoT trong bối cảnh 5G riêng.
+**Nguồn đối chiếu:** trang REV WIC chính thức, rà soát 19/12/2026 [R01](../03_So_khao/02_References/Reference_Register.md#r01). Kiểm tra lại ngay trước khi nộp vì portal/thể lệ có thể được cập nhật.
 
 ## A. Thành phần hồ sơ
 
 - [ ] Đăng ký đội trên portal chính thức.
-- [ ] Đội 2–5 sinh viên; hiện nhóm khai báo 3 người, cần từng thành viên xác nhận thông tin.
-- [ ] Điền đúng tên trường, tên đội, nhóm chủ đề chính thức và thông tin liên hệ.
-- [ ] Trang bìa: tên đội, trường, thành viên, nhóm chủ đề, 5 từ khóa, một câu giá trị đề xuất.
+- [x] Đội 3 sinh viên theo thông tin nhóm cung cấp; số lượng nằm trong khoảng 2–5 sinh viên của cuộc thi.
+- [x] Tên đội Team 04; cơ sở đào tạo UTH; lĩnh vực CellGuard là an ninh mạng và kỹ thuật dữ liệu cho IIoT/5G riêng.
+- [x] Bản thuyết minh có tên đội, trường, thành viên, lĩnh vực, từ khóa và giá trị đề xuất.
+- [ ] Kiểm tra tên trường, lĩnh vực và thông tin liên hệ trong bản ghi đăng ký trên portal.
 - [ ] Bản thuyết minh không quá 5 trang, có vấn đề/người dùng, khoảng trống, giải pháp/kiến trúc, vai trò 5G và cân nhắc phương án khác, tác động/khả thi, kế hoạch 30–90 ngày.
 - [ ] Nêu dữ liệu public/synthetic/sample nếu dùng; có consent nếu có phỏng vấn/ảnh/ghi âm.
-- [ ] Demo/PoC/video 2–3 phút là tùy chọn ở vòng sơ loại; chỉ nộp nếu team đã kiểm tra chất lượng, quyền và an toàn.
+- [ ] Demo/PoC không bắt buộc ở vòng sơ loại; nếu nộp bổ sung, kiểm tra chất lượng, quyền sử dụng và an toàn trước khi tải lên.
 - [ ] Đội và trách nhiệm; đạo đức/quyền; nguồn dữ liệu/mã/ảnh; AI assistance được khai báo chính xác.
-- [ ] Rà định dạng upload/biểu mẫu hiện portal chấp nhận; nội dung repo là Markdown source, chưa phải file portal-ready.
+- [ ] Chuyển nội dung Markdown sang đúng biểu mẫu/định dạng portal nếu hệ thống yêu cầu định dạng khác; kiểm tra giới hạn 5 trang sau khi dàn trang.
 
 ## B. Xác minh claim
 

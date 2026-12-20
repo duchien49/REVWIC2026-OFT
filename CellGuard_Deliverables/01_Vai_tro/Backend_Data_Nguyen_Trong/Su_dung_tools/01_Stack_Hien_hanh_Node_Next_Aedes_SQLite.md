@@ -35,6 +35,17 @@ Mở `http://127.0.0.1:3000`; database mặc định tạo `cellguard.sqlite3` �
 - Decisions chỉ lưu sau khi observer xác nhận kết quả exchange. Run errors ghi class lỗi an toàn, decision count `null` nếu không biết đủ kết quả.
 - Export JSON là evidence package; thiếu CPU/RAM/transport/repetitions phải bổ sung QA note.
 
+## Lưu export có thể tái lập
+
+Sau khi chạy các scenario và xác nhận server đang nghe trên loopback, lưu snapshot export bằng PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force .\qa-evidence | Out-Null
+Invoke-WebRequest -Uri 'http://127.0.0.1:3000/api/lab?view=export' -OutFile '.\qa-evidence\cellguard-lab.json'
+```
+
+Trong JSON, kiểm tra `manifest`, `runs`, `decisions`, `alerts`, `audit` và `config`. Ghi SHA/commit, thời điểm export, OS/Node, scenario, operator và repetitions trong QA record; export không tự thu CPU/RAM hoặc điều kiện transport. Không commit artifact chưa rà dữ liệu.
+
 ## Chạy kiểm tra và lưu bằng chứng
 
 Script repo có: `npm run typecheck`, `npm run format:check`, `npm test`, `npm run test:e2e`; E2E config ở `config/playwright.config.ts`, SQLite `:memory:`, port 3105, Chrome mặc định. Sau khi nhóm thống nhất, ghi commit, Node/OS/browser, lệnh, exit code, raw output, JSON export và issue. Không tự sửa expected label sau khi xem result.

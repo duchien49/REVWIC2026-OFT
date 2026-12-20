@@ -104,7 +104,7 @@ Trong phạm vi này, “behavior alert” là cảnh báo rule-based dựa trê
 ## 8. Trạng thái học thuật tại ngày 19/12
 
 - **Hoàn tất trong workspace:** phạm vi nghiên cứu, RQ/SQ, giả thuyết chưa kiểm chứng, lý thuyết nền, cách đo, giới hạn claim, ma trận bằng chứng, review thị trường Việt Nam, draft proposal Markdown và source prototype.
-- **Chưa thể hoàn tất thay nhóm:** xác nhận nhu cầu người dùng/consent; điền trường/chủ đề portal; xác nhận authorship/contribution; chạy và lưu kết quả test; đọc toàn văn R13 trước khi mô tả method/result. Đây là dữ kiện thực tế cần thành viên cung cấp, không thể suy đoán hoặc tạo giả.
+- **Chưa thể hoàn tất thay nhóm:** xác nhận nhu cầu người dùng/consent; đối chiếu thông tin UTH, Team 04 và lĩnh vực CellGuard với portal; xác nhận authorship/contribution; chạy và lưu kết quả test; đọc toàn văn R13 trước khi mô tả method/result. Đây là dữ kiện thực tế cần thành viên cung cấp, không thể suy đoán hoặc tạo giả.
 - **Điều kiện cập nhật:** mọi kết quả mới cần raw evidence, ngày, cấu hình/phiên bản, người ghi nhận và giới hạn suy rộng; mọi thay đổi RQ cần phản ánh đồng bộ trong proposal, requirements, scenario matrix và rubric traceability.
 
 ### Prompt hỗ trợ đọc toàn văn R13

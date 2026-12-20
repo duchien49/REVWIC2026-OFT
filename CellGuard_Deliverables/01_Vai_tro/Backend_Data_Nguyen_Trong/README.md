@@ -1,4 +1,6 @@
 # Nguyễn Trọng — M3 Backend/Data
+
+**Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH). **Đề tài:** CellGuard — an ninh mạng và kỹ thuật dữ liệu cho IIoT trong bối cảnh 5G riêng.
 M3 sở hữu luồng MQTT request → policy decision → persistence/audit. Ưu tiên correctness, deny-by-default, secret handling và API contract.
 ## Học theo thứ tự
 1. [MQTT, identity, authn/authz](Ly_thuyet/01_MQTT_identity_authz.md)

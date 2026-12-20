@@ -8,7 +8,7 @@ Mốc **17/12 là gate nội bộ đã qua**, không phải hạn nộp BTC. H�
 
 | Hạng mục | Trạng thái trong repo ngày 19/12 | Cần chốt |
 |---|---|---|
-| M1+M2 — Hiền Đức | Literature/RQ/evidence/outreach và rubric có bản nháp; bổ sung desk review thị trường Việt Nam, source register và proposal Markdown ở `07_Ho_so_du_thi` | Chọn trường/nhóm chủ đề trên portal, kiểm tra phỏng vấn thực có hay không, điền form chính thức, rà claim/citation/AI/IP, xin xác nhận thành viên |
+| M1+M2 — Hiền Đức | Literature/RQ/evidence/outreach, rubric, desk review thị trường Việt Nam, source register và thuyết minh Markdown đã có | Đối chiếu UTH, Team 04 và lĩnh vực CellGuard với các trường portal; kiểm tra phỏng vấn thực, điền form chính thức, rà claim/citation/AI/IP và xin xác nhận thành viên |
 | M3 — Nguyễn Trọng | Backend/API/MQTT/policy/SQLite có code trong repo; test files hiện diện | Review DB run migration/export/API filter mới; chạy test và ghi log, xác nhận failure/outage boundaries |
 | M4 — Quốc Vinh | Dashboard/simulator/scenario/alert/history/metrics code có trong repo; tiến độ chi tiết tại [M4 snapshot](../01_Vai_tro/Frontend_Simulator_QA_Quoc_Vinh/04_Tien_do_M4_2026-12-19.md) | Xác nhận authorship; thực hiện UI/keyboard/responsive QA, chạy test, lưu screenshot/export/run record; kiểm tra alert evidence cross-run |
 | Bằng chứng người dùng | Không tìm thấy interview records/consent trong deliverables khi rà repo | Nếu đã phỏng vấn bên ngoài repo, thêm bản ghi đã scrub và consent evidence; nếu chưa, không giả tạo, trình bày đây là giả thuyết |

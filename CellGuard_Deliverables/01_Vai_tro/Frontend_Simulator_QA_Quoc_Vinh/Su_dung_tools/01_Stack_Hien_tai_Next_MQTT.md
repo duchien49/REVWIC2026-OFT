@@ -70,3 +70,17 @@ npm run test:e2e
 ```
 
 Định nghĩa script và biến môi trường ở `package.json`, `config/playwright.config.ts`, `.env.example`. Tài liệu này không tự chạy test; cần ghi người chạy, ngày, commit, output và lỗi vào QA log.
+
+## 6. Chạy scenario và lưu bằng chứng
+
+1. Mở dashboard tại `http://127.0.0.1:3000`, vào **Tổng quan**, chọn `AGV-01` và chạy `normal`. Ghi run ID, số quyết định và kết quả delivery.
+2. Chạy lần lượt `wrong_topic`, `unknown`, `invalid`, `subscribe` và `burst`. Không đổi nhãn expected sau khi xem kết quả.
+3. Vào **Cảnh báo → Xem bằng chứng**. Đối chiếu rule ID, observed, ngưỡng, cửa sổ thời gian, device ID, decision ID, timestamp, run ID, topic và delivery; ghi lại mismatch nếu có.
+4. Xuất JSON qua giao diện hoặc endpoint đã có trong ứng dụng. PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force .\qa-evidence | Out-Null
+Invoke-WebRequest -Uri 'http://127.0.0.1:3000/api/lab?view=export' -OutFile '.\qa-evidence\cellguard-lab.json'
+```
+
+5. Lưu commit, OS, Node, browser, cấu hình, người chạy và lỗi vào QA run record. Chỉ đưa JSON/screenshot đã rà soát vào hồ sơ; không đưa credential hoặc dữ liệu cá nhân lên Git.

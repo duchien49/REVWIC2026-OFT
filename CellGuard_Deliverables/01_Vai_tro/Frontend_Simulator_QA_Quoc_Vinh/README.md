@@ -1,5 +1,7 @@
 # Quốc Vinh — M4 Frontend/Simulator/QA
 
+**Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH). **Đề tài:** CellGuard — an ninh mạng và kỹ thuật dữ liệu cho IIoT trong bối cảnh 5G riêng.
+
 M4 sở hữu góc nhìn người dùng, dashboard MVP, simulator/scenario runner và bằng chứng QA. UI là công cụ trình bày và quan sát; broker/backend mới quyết định/enforce policy.
 
 ## Học theo thứ tự

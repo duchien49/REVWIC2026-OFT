@@ -15,14 +15,18 @@ TP/FP/TN/FN dựa trên pre-defined scenario label. Precision = TP/(TP+FP); reca
 
 ## Reproducibility bundle
 - commit id, version/dependencies;
-- broker edition/config, DB schema;
+- broker/version/config, protocol/QoS, DB schema;
 - host/OS/CPU/RAM;
-- scenario files/seed;
+- scenario IDs/labels, rate/window/threshold, random seed if any;
 - test start time, repetitions, QoS/rate;
 - raw results (CSV/JSON), logs đã scrub secrets;
 - script/command chạy;
 - metric computation version.
 
+Repo export hiện ghi revision nếu `CELLGUARD_REVISION` được cung cấp, application version, Node, platform/architecture, môi trường `synthetic-loopback`, broker/MQTT/QoS, config, run/decision counts và các run completed/failed. Export **không tự ghi** CPU/RAM, operator, số lần lặp định trước, Wi‑Fi/5G transport hay seed. Người chạy cần điền chúng vào run note; không thay trường thiếu bằng suy đoán.
+
+Dashboard hiện tính metrics tích lũy trên SQLite và trộn scenario/run. Chỉ dùng để quan sát demo; báo cáo so sánh nghiên cứu phải lọc cùng scenario/conditions, giữ raw records, xác định mẫu số và chạy baseline có kiểm soát. Chưa có kết quả thực nghiệm được xác nhận trong tài liệu này.
+
 ## Báo lỗi
 Issue ghi environment, steps, expected/actual, logs/screenshot, severity, repeatability. Che username/token/host nhạy cảm trước khi đính kèm.
-Nguồn metric: [scikit-learn](../../../02_References/Reference_Register.md#r23), [NIST SP 800-55](../../../02_References/Reference_Register.md#r10).
+Nguồn metric: [scikit-learn](../../../03_So_khao/02_References/Reference_Register.md#r23), [NIST SP 800-55](../../../03_So_khao/02_References/Reference_Register.md#r10).

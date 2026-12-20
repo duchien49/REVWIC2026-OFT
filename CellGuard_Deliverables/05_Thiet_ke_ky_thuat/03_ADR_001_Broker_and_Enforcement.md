@@ -1,4 +1,6 @@
-# ADR-001 — MQTT broker và điểm thực thi policy
+# ADR-001 (lưu trữ) — Phương án chọn broker trước khi demo được xác nhận
+
+> Tài liệu dưới đây là quyết định dự kiến ngày 17/12, **đã bị thay thế bởi code demo hiện tại**. Repo đang dùng Aedes 2.1.0 làm broker tạm thời in-process, TypeScript hooks enforce policy, không dùng FastAPI/EMQX/Mosquitto. Xem [kiến trúc hiện hành](../00_Tong_quan/02_Kien_truc_hien_hanh.md) và [API hiện hành](06_API_Contract_Actual.md).
 
 **Ngày:** 17/12/2026  
 **Trạng thái:** Tạm quyết định cho proposal; broker/runtime chưa được xác nhận trong workspace.

@@ -1,10 +1,10 @@
-import type { Decision, Operation, ResponseData } from '../../../backend/src/dto/contracts'
+import type { Alert, Decision, Operation, ResponseData } from '../../../backend/src/dto/contracts'
 
 export type Page = 'overview' | 'devices' | 'alerts' | 'history' | 'metrics'
 export type Dialog =
   | { kind: 'device'; id: string }
   | { kind: 'events'; events: Decision[] }
-  | { kind: 'evidence'; deviceId: string; runId: string }
+  | { kind: 'evidence'; alert: Alert }
   | { kind: 'register' | 'map' | 'about' }
 export interface Actions {
   busy: boolean

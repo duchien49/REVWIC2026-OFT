@@ -1,6 +1,6 @@
 # Evidence Register — claim, nguồn và giới hạn
 
-**Ngày rà soát:** 17/12/2026. Mục này phân biệt nguồn bối cảnh công khai với xác nhận người dùng. Không có interview record trong deliverables hiện tại.
+**Ngày rà soát:** 19/12/2026. Mục này phân biệt nguồn bối cảnh công khai với xác nhận người dùng. Không tìm thấy interview record/consent trong deliverables khi rà repository; thành viên có thể bổ sung evidence đã scrub nếu có thực hiện ngoài repo.
 
 | ID | Claim dự kiến | Evidence/source | Loại | Điều nguồn hỗ trợ | Điều nguồn không hỗ trợ | Trạng thái |
 |---|---|---|---|---|---|---|
@@ -11,6 +11,10 @@
 | E05 | MQTT broker can enforce publish/subscribe policies | OASIS + broker docs [R14, R17–R20] | Standard/vendor docs | Protocol and documented broker features | Không chứng minh CellGuard integration đã chạy | Feasibility source |
 | E06 | Người vận hành gặp pain point cụ thể về inventory/topic access/anomaly | Interview records | Primary evidence | Chỉ các participants đã trao đổi, trong bối cảnh cụ thể | Không suy rộng mẫu nhỏ thành thị trường | **Chưa có trong workspace; cần điền nếu nhóm thực hiện** |
 | E07 | Rule-based CellGuard cải thiện detection so với ACL | Controlled experiments | Project result | Chỉ scenarios/configurations đã chạy | Không khái quát production/attacks | **Chưa đo** |
+| E08 | Có ví dụ công khai gắn private 5G với sản xuất tại Việt Nam | Pegatron qua cổng MIC [R42]; Toshiba qua Viettel High Tech [R12] | Một nguồn nhà nước tường thuật, một provider report | Có case để dẫn bối cảnh; không cho biết adoption rate, need hay hiệu quả độc lập | Bối cảnh có giới hạn |
+| E09 | Có rào cản adoption/integration private 5G được chuyên gia/doanh nghiệp phản ánh | VietnamNet [R47] | Báo chí/ý kiến chuyên gia | Tạo counterevidence và discovery questions | Không phải survey đại diện hay thống kê toàn ngành |
+| E10 | IIoT/access control có framework và nghiên cứu liên quan | ITU-T Y.4228 [R43], Ahmed et al. [R45], Ragothaman et al. [R46] | Recommendation + peer-reviewed surveys | Định hướng requirement/security | Không chứng minh prototype compliance hoặc nhu cầu Việt Nam |
+| E11 | Repo có source prototype dashboard/MQTT/policy/alert/run export | Code trong repo; [architecture](../00_Tong_quan/02_Kien_truc_hien_hanh.md) | Source inspection | Chứng minh code hiện diện | Không chứng minh test pass, production readiness hoặc authorship cá nhân |
 
 ## Evidence quality rules
 

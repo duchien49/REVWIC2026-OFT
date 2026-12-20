@@ -57,7 +57,10 @@ function decide(t: Trial, meter: RateMeter, valid: boolean, action: Action, topi
   const reason = evaluate(t.device, valid, action, topic)
   const allowed = reason === 'authenticated' || reason === 'topic_allowed'
   const latencyMs = performance.now() - start
-  const observed = allowed && action === 'publish' ? meter.record(t.job.id, performance.now()) : 0
+  const timestamp = new Date().toISOString()
+  const observation = allowed && action === 'publish'
+    ? meter.record(t.job.id, performance.now(), timestamp)
+    : undefined
   t.decisions.push({
     id: 0,
     deviceId: t.job.id,
@@ -65,12 +68,13 @@ function decide(t: Trial, meter: RateMeter, valid: boolean, action: Action, topi
     action,
     topic,
     runId: t.job.runId,
-    timestamp: new Date().toISOString(),
+    timestamp,
     version: t.device?.version ?? 0,
     latencyMs,
     result: allowed ? 'allow' : 'deny',
     reason,
-    observed,
+    observed: observation?.observed ?? 0,
+    ...(observation ? { windowStartAt: observation.windowStartAt } : {}),
     delivered: false,
     expected: action === 'connect' ? t.connectLabel : t.topicLabel,
     baseline: staticAcl(t.device, valid, action, topic),

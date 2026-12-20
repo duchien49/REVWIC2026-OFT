@@ -1,4 +1,6 @@
-# API contract — CellGuard nội bộ và broker adapter
+# LƯU TRỮ — API contract đề xuất cho adapter EMQX
+
+> **Contract này chưa được triển khai trong repository hiện tại.** Demo dùng Next.js API + Aedes in-process, không có FastAPI HTTP authn/authz endpoint. Xem [API contract hiện hành](06_API_Contract_Actual.md) trước khi đọc phần dưới.
 
 Contract này là đề xuất nội bộ; tên endpoint không phải EMQX API. Adapter ánh xạ request/response theo đúng version broker.
 

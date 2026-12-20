@@ -16,16 +16,32 @@ export function staticAcl(device: Device | undefined, valid: boolean, action: Ac
   return action === 'connect' || (action === 'publish' && topic === topicFor(device)) ? 'allow' : 'deny'
 }
 
+interface RateEntry {
+  at: number
+  timestamp: string
+}
+
+export interface RateObservation {
+  observed: number
+  windowStartAt: string
+}
+
 export class RateMeter {
-  constructor(private readonly windows = new Map<string, number[]>()) {}
+  constructor(private readonly windows = new Map<string, RateEntry[]>()) {}
 
   fork(): RateMeter {
-    return new RateMeter(new Map(this.windows))
+    return new RateMeter(new Map([...this.windows].map(([id, events]) => [id, [...events]])))
   }
 
-  record(id: string, now: number): number {
-    const recent = (this.windows.get(id) ?? []).filter((t) => now - t < labConfig.windowMs)
-    this.windows.set(id, [...recent, now])
-    return recent.length + 1
+  record(id: string, at: number): number
+  record(id: string, at: number, timestamp: string): RateObservation
+  record(id: string, at: number, timestamp?: string): number | RateObservation {
+    const recent = (this.windows.get(id) ?? []).filter((event) => at - event.at < labConfig.windowMs)
+    const recordedAt = timestamp ?? new Date(at).toISOString()
+    this.windows.set(id, [...recent, { at, timestamp: recordedAt }])
+    const observed = recent.length + 1
+    return timestamp === undefined
+      ? observed
+      : { observed, windowStartAt: recent[0]?.timestamp ?? recordedAt }
   }
 }

@@ -167,7 +167,8 @@ export function Alerts({ data, busy, execute, open }: Props) {
               {a.deviceId} <ArrowRight />
             </button>
             <p>
-              {a.observed} bản tin trong {labConfig.windowMs / 1000} giây · Ngưỡng {labConfig.threshold}
+              Quy tắc <code>{a.ruleId}</code> · {a.observed} bản tin trong {labConfig.windowMs / 1000} giây ·
+              ngưỡng {labConfig.threshold}
             </p>
             <span className="muted">
               {new Date(a.timestamp).toLocaleString('vi-VN')} · Run {a.runId}
@@ -176,7 +177,7 @@ export function Alerts({ data, busy, execute, open }: Props) {
           <div className="tools">
             <button
               className="link"
-              onClick={() => open({ kind: 'evidence', deviceId: a.deviceId, runId: a.runId })}
+              onClick={() => open({ kind: 'evidence', alert: a })}
             >
               Xem bằng chứng
             </button>
@@ -347,7 +348,7 @@ export function Metrics({ data }: Props) {
   ] as const
   return (
     <section className="panel">
-      <h2 className="panel-title">CellGuard và ACL tĩnh</h2>
+      <h2 className="panel-title">CellGuard và ACL tĩnh · tổng hợp tích lũy</h2>
       <div className="table-scroll">
         <table>
           <thead>
@@ -386,8 +387,9 @@ export function Metrics({ data }: Props) {
           nhật trạng thái hay quyền mới. Không chạy broker thứ hai.
         </p>
         <p className="muted">
-          Mẫu tổng hợp trên localhost. Nhãn mong đợi lấy từ kịch bản và cấu hình trước khi chạy. Dấu — nghĩa
-          là chưa có mẫu. Không phải phép đo 5G thực.
+          Các chỉ số gộp mọi quyết định đã lưu trong SQLite, có thể trộn nhiều kịch bản và lượt chạy; đây chưa
+          phải so sánh có kiểm soát theo từng run. Mẫu tổng hợp trên localhost. Nhãn mong đợi lấy từ kịch bản và
+          cấu hình trước khi chạy. Dấu — nghĩa là chưa có mẫu. Không phải phép đo 5G thực.
         </p>
       </div>
     </section>

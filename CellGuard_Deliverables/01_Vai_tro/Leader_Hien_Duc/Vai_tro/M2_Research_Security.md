@@ -18,7 +18,7 @@ Giữ lý thuyết và threat model đúng phạm vi; policy/test thể hiện s
 - [ ] Authn và authz tách biệt; device/app identity tách subscriber identity.
 - [ ] Broker thực thi deny; UI không phải enforcement.
 - [ ] Unknown/revoked/no-match/service outage có scenario.
-- [ ] Mosquitto fallback mô tả policy sync; EMQX version/edition được xác minh.
+- [ ] Ghi đúng broker thực tế: demo hiện dùng Aedes in-process. Chỉ đánh giá EMQX/Mosquitto fallback nếu proposal tương lai yêu cầu; khi đó mô tả policy sync/HTTP authorizer theo đúng version/edition.
 - [ ] Không lưu secret rõ hoặc log secret.
 - [ ] Alert có evidence/reason; không tự động gắn nhãn attack.
 - [ ] Kịch bản chỉ lab; production response cần phê duyệt con người.

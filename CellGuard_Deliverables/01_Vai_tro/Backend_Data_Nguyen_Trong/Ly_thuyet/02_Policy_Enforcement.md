@@ -1,6 +1,6 @@
 # M3 theory 2 — Policy engine và enforcement
 NIST SP 800-207 phân biệt PE/PA/PEP [R02]. **PE** đánh giá request/context; **PA** truyền quyết định; **PEP** chặn/cho phép tới resource; **PIP** cung cấp identity/state/policy.
-CellGuard đề xuất FastAPI làm PE/PA và MQTT broker làm PEP. Nếu broker nhận ACL đã đồng bộ, mô tả là policy push/sync thay vì request-time decision.
+Mô hình tham chiếu PE/PA/PEP giúp tách policy decision khỏi enforcement [R02]. Trong demo hiện hành, Next.js route/controller gọi Lab service và Aedes hooks gọi TypeScript policy function trong cùng process; không có FastAPI callback/remote authorization service. Nếu broker sau này chỉ nhận ACL đã đồng bộ, cần mô tả là policy push/sync thay vì request-time decision.
 ## Evaluation order
 1. Parse/validate action/topic.
 2. Lookup identity; unknown → deny.

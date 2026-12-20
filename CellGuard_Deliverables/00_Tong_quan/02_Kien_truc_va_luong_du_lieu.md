@@ -1,4 +1,6 @@
-# 02 — Kiến trúc tham chiếu, luồng và mô hình dữ liệu
+# LƯU TRỮ — Kiến trúc tham chiếu trước khi có demo hiện hành
+
+> **Không dùng các thành phần FastAPI/Vite/EMQX/Mosquitto dưới đây như mô tả demo đang chạy.** Tài liệu này giữ quyết định/phương án thiết kế trước đó. Kiến trúc code đã rà soát nằm tại [02_Kien_truc_hien_hanh.md](02_Kien_truc_hien_hanh.md); contract đang thực thi tại [API Contract hiện hành](../05_Thiet_ke_ky_thuat/06_API_Contract_Actual.md).
 
 ## 1. Mục tiêu kiến trúc
 

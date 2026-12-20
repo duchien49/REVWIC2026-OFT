@@ -32,16 +32,29 @@ export interface Decision {
   baseline: Result
   latencyMs: number
   observed: number
+  windowStartAt?: string
   delivered: boolean
 }
 
 export interface Alert {
   id: number
   deviceId: string
+  ruleId: 'publish_rate_window'
   runId: string
   timestamp: string
   observed: number
+  windowStartAt?: string | null
   acknowledged: boolean
+}
+
+export interface RunRecord {
+  id: string
+  startedAt: string
+  completedAt: string | null
+  status: 'running' | 'completed' | 'failed'
+  scenarios: Scenario[]
+  decisionCount: number | null
+  failureType: string | null
 }
 
 export interface Audit {

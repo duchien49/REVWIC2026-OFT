@@ -22,4 +22,4 @@ Tên service trong logs phải khớp file compose. Lệnh down không xóa name
 
 ## Migration SQLite sang PostgreSQL
 Backup; kiểm tra schema/types; viết migration; nạp seed; so row counts và query; chạy lại cùng scenario; ghi commit và đường rollback.
-Nguồn: [SQLite](../../../02_References/Reference_Register.md#r24), [PostgreSQL](../../../02_References/Reference_Register.md#r25), [Docker Compose](../../../02_References/Reference_Register.md#r28).
+Nguồn: [SQLite](../../../03_So_khao/02_References/Reference_Register.md#r24), [PostgreSQL](../../../03_So_khao/02_References/Reference_Register.md#r25), [Docker Compose](../../../03_So_khao/02_References/Reference_Register.md#r28).

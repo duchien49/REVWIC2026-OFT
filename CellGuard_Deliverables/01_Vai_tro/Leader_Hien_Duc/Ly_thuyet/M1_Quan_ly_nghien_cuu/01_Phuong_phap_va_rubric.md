@@ -55,4 +55,4 @@ Không khẳng định 5G an toàn hơn Wi-Fi nếu không có evidence. Chọn 
 
 ## Nguồn
 
-[REV WIC](../../../../02_References/Reference_Register.md#r01), [NIST SP 800-55 Vol.1](../../../../02_References/Reference_Register.md#r10), [3GPP TS 33.501](../../../../02_References/Reference_Register.md#r05).
+[REV WIC](../../../../03_So_khao/02_References/Reference_Register.md#r01), [NIST SP 800-55 Vol.1](../../../../03_So_khao/02_References/Reference_Register.md#r10), [3GPP TS 33.501](../../../../03_So_khao/02_References/Reference_Register.md#r05).

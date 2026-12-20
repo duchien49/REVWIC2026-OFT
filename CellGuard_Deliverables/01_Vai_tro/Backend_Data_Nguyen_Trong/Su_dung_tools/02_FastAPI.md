@@ -43,4 +43,4 @@ Mở /docs trên local host để xem schema và gửi request. Chỉ bind 0.0.0
 
 ## Acceptance
 Gửi request allow, deny, malformed, unknown, revoked; đối chiếu API, decision/audit DB và broker behavior.
-Nguồn: [FastAPI](../../../02_References/Reference_Register.md#r21).
+Nguồn: [FastAPI](../../../03_So_khao/02_References/Reference_Register.md#r21).

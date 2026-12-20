@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
-import { topicFor, type Decision, type Device, type Overview } from '../../../backend/src/dto/contracts'
+import { topicFor, type Alert, type Decision, type Device, type Overview } from '../../../backend/src/dto/contracts'
 import { reasons, scenarioLabels, stateLabel } from '../entities/labels'
 import type { Actions, Dialog } from '../types/ui'
 import { Verdict } from './Decisions'
@@ -147,21 +147,68 @@ function DeviceInfo({ device: d, ctx }: { device: Device; ctx: Props }) {
   )
 }
 
-function Evidence({ deviceId, runId }: { deviceId: string; runId: string }) {
+function Evidence({ alert }: { alert: Alert }) {
   const [events, setEvents] = useState<Decision[]>()
+  const [error, setError] = useState(false)
+  const [note, setNote] = useState('')
   useEffect(() => {
     const controller = new AbortController()
+    setEvents(undefined)
+    setError(false)
+    setNote('')
+    const query = new URLSearchParams({
+      deviceId: alert.deviceId,
+      action: 'publish',
+      result: 'allow',
+      limit: '100',
+    })
+    if (alert.windowStartAt) {
+      query.set('from', alert.windowStartAt)
+      query.set('to', alert.timestamp)
+    } else {
+      query.set('runId', alert.runId)
+      setNote('Cảnh báo cũ chưa lưu mốc đầu cửa sổ; bằng chứng chỉ truy vấn trong cùng run và có thể thiếu bản tin từ run trước.')
+    }
     api
-      .history(new URLSearchParams({ deviceId, runId }), controller.signal)
+      .history(query, controller.signal)
       .then((page) => setEvents(page.items.reverse()))
       .catch(() => {
-        if (!controller.signal.aborted) setEvents([])
+        if (!controller.signal.aborted) setError(true)
       })
     return () => controller.abort()
-  }, [deviceId, runId])
-  if (!events?.length)
-    return <h2 id="dialog-title">{events ? 'Không tải được bằng chứng.' : 'Đang truy vấn nhật ký…'}</h2>
-  return <EventInfo events={events} />
+  }, [alert])
+  if (!events) return <h2 id="dialog-title">{error ? 'Không tải được bằng chứng.' : 'Đang truy vấn nhật ký…'}</h2>
+  return (
+    <>
+      <h2 id="dialog-title">Bằng chứng cảnh báo · {alert.deviceId}</h2>
+      {note && <p className="note">{note}</p>}
+      <p className="muted">
+        Rule <code>{alert.ruleId}</code> · {alert.observed} publish trong {labConfig.windowMs / 1000} giây ·
+        ngưỡng {labConfig.threshold} · trigger {new Date(alert.timestamp).toLocaleString('vi-VN')}
+      </p>
+      {alert.windowStartAt && events.length !== alert.observed && (
+        <p className="note" role="status">
+          Đang hiển thị {events.length} quyết định cho phép; cảnh báo ghi nhận observed={alert.observed}. Danh sách
+          bằng chứng trong giao diện giới hạn tối đa 100 quyết định mỗi truy vấn; đối chiếu export JSON đầy đủ nếu
+          số lượng khác nhau.
+        </p>
+      )}
+      {events.length ? (
+        <ol className="event-list">
+          {events.map((event) => (
+            <li key={event.id} className="record">
+              <strong>#{event.id} · {event.deviceId}</strong>
+              <div>{new Date(event.timestamp).toLocaleString('vi-VN')} · Run {event.runId}</div>
+              <div><code>{event.topic}</code></div>
+              <div>Publish allowed · delivered={String(event.delivered)}</div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="empty">Không tìm thấy quyết định publish được phép trong khoảng truy vấn.</p>
+      )}
+    </>
+  )
 }
 
 function Health() {
@@ -252,7 +299,7 @@ export function Dialogs(ctx: Props) {
         <X />
       </button>
       {current.kind === 'events' && <EventInfo events={current.events} />}
-      {current.kind === 'evidence' && <Evidence deviceId={current.deviceId} runId={current.runId} />}
+      {current.kind === 'evidence' && <Evidence alert={current.alert} />}
       {current.kind === 'events' &&
         current.events.length > 0 &&
         current.events.every((d) => d.deviceId === current.events[0].deviceId) &&

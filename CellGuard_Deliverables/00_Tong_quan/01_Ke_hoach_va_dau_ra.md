@@ -1,6 +1,35 @@
 # 01 — Kế hoạch nước rút 17–31/12/2026
 
-**Cập nhật theo ngày 17/12/2026: còn 14 ngày đến hạn nhận hồ sơ 31/12.** Website REV WIC cho phép hồ sơ dùng dữ liệu công khai/tổng hợp/mẫu và không bắt buộc có sản phẩm hoàn chỉnh ở vòng sơ loại; bản thuyết minh tối đa 5 trang [R01]. Vì vậy, bàn giao ưu tiên là proposal có nguồn, evidence trung thực, kiến trúc và lộ trình kiểm chứng.
+**Bản kế hoạch gốc lập ngày 17/12/2026 (khi còn 14 ngày đến hạn 31/12); snapshot mới nhất xem bên dưới.** Website REV WIC cho phép hồ sơ dùng dữ liệu công khai/tổng hợp/mẫu và không bắt buộc có sản phẩm hoàn chỉnh ở vòng sơ loại; bản thuyết minh tối đa 5 trang [R01]. Vì vậy, bàn giao ưu tiên là proposal có nguồn, evidence trung thực, kiến trúc và lộ trình kiểm chứng.
+
+## Snapshot bổ sung — 19/12/2026
+
+Mốc **17/12 là gate nội bộ đã qua**, không phải hạn nộp BTC. Hạn sơ loại trên trang REV WIC chính thức vẫn là 31/12/2026, hồ sơ gồm bản thuyết minh tối đa 5 trang, các mục bắt buộc và thành phần đăng ký; ngày chốt nguồn mới nhất trong workspace là 19/12 [R01]. Do đó nhóm còn thời gian nhưng phải chạy theo lịch ngược; không đánh dấu các đầu việc đã qua là hoàn thành nếu thiếu artifact/evidence.
+
+| Hạng mục | Trạng thái trong repo ngày 19/12 | Cần chốt |
+|---|---|---|
+| M1+M2 — Hiền Đức | Literature/RQ/evidence/outreach và rubric có bản nháp; bổ sung desk review thị trường Việt Nam, source register và proposal Markdown ở `07_Ho_so_du_thi` | Chọn trường/nhóm chủ đề trên portal, kiểm tra phỏng vấn thực có hay không, điền form chính thức, rà claim/citation/AI/IP, xin xác nhận thành viên |
+| M3 — Nguyễn Trọng | Backend/API/MQTT/policy/SQLite có code trong repo; test files hiện diện | Review DB run migration/export/API filter mới; chạy test và ghi log, xác nhận failure/outage boundaries |
+| M4 — Quốc Vinh | Dashboard/simulator/scenario/alert/history/metrics code có trong repo; tiến độ chi tiết tại [M4 snapshot](../01_Vai_tro/Frontend_Simulator_QA_Quoc_Vinh/04_Tien_do_M4_2026-12-19.md) | Xác nhận authorship; thực hiện UI/keyboard/responsive QA, chạy test, lưu screenshot/export/run record; kiểm tra alert evidence cross-run |
+| Bằng chứng người dùng | Không tìm thấy interview records/consent trong deliverables khi rà repo | Nếu đã phỏng vấn bên ngoài repo, thêm bản ghi đã scrub và consent evidence; nếu chưa, không giả tạo, trình bày đây là giả thuyết |
+| Bằng chứng chạy demo | Có mã và kịch bản, nhưng không có execution record được xác nhận trong lượt review này | Lưu JSON export, commit, môi trường, test logs và errors sau khi thành viên chạy thực tế |
+
+### Lịch bắt kịp đến hạn nộp
+
+| Mốc | Owner | Đầu ra/gate |
+|---|---|---|
+| 19/12 | Hiền Đức + M3 + M4 | Chốt scope, đọc snapshot M4, review thay đổi code/documentation; tạo proposal draft Markdown và danh sách thông tin hồ sơ còn thiếu |
+| 20–21/12 | Hiền Đức | Xác nhận trường, track, tên đội/5 keyword; thực hiện discovery nếu tiếp cận được người phù hợp, có consent; ghi rõ nếu không có |
+| 21–23/12 | M3 + M4 | Rà schema/export/evidence; chạy unit/integration/E2E; lưu log và lỗi thật; Vinh review UI/keyboard/responsive |
+| 24/12 | Hiền Đức | Proposal v0.8, trace rubric, bổ sung citation và reviewer challenge |
+| 25–26/12 | Cả nhóm | Chấm thử rubric; đối chiếu problem/user/5G-fit/ethics/feasibility; sửa claim không có evidence |
+| 27/12 | M4 + M3 | QA handoff, demo media scrubbed, known limitations, export/run evidence |
+| 28/12 | Hiền Đức + thành viên | Đóng bản nội dung; xác nhận contribution từng người, AI/IP/data disclosure và thông tin đội |
+| 29/12 | Cả nhóm | Đối chiếu mẫu/thể lệ mới nhất; kiểm link, page count, spelling, citation, attachments |
+| 30/12 | Hiền Đức | Mục tiêu nội bộ: nộp và lưu receipt/bản đã nộp trước ngày cuối |
+| 31/12 | Hiền Đức | Buffer; theo giờ/điều kiện hiển thị trên portal chính thức, không chờ đến sát giờ |
+
+Thời gian này quá ngắn để coi phỏng vấn hoặc benchmark là điều kiện bắt buộc đã hoàn thành. Chất lượng hồ sơ được bảo vệ bằng cách ghi rõ giới hạn, không bịa dữ liệu. Theo trang BTC, đội gồm 2–5 sinh viên; đội hiện khai báo 3 người đáp ứng số lượng, nhưng trường và đăng ký hợp lệ vẫn phải thành viên xác nhận [R01].
 
 ### Chốt công việc Hiền Đức đến hạn 17/12
 
@@ -13,9 +42,9 @@
 
 Rubric sơ loại trên trang REV WIC hiện nêu 8 tiêu chí (tổng 100 điểm), trong đó demo/PoC 5 điểm; thông báo nêu demo/PoC không bắt buộc ở sơ loại. Trang chính thức cũng cho phép dữ liệu công khai, tổng hợp hoặc mẫu nếu khai báo loại dữ liệu. Hạn nhận hồ sơ là 31/12/2026 [R01]. Những chi tiết này đã được kiểm tra lại ngày 17/12; trước khi nộp cần đối chiếu bản thể lệ/biểu mẫu tải từ BTC.
 
-## 1. Trạng thái xuất phát
+## 1. Trạng thái xuất phát (snapshot kế hoạch ngày 17/12)
 
-Bộ hồ sơ hiện có kế hoạch, lý thuyết, nguồn, kiến trúc tham chiếu, rubric, interview guide và role guides. Chưa có trong thư mục deliverables: proposal cuối, interview notes, prototype source, kết quả kiểm thử hoặc submission receipt. Nhóm cần cập nhật trạng thái nếu đã hoàn thành các việc này bên ngoài workspace; không tự đánh dấu Done.
+Tại snapshot cũ, bộ hồ sơ có kế hoạch, lý thuyết, nguồn, kiến trúc tham chiếu, rubric, interview guide và role guides. **Rà repo ngày 19/12 đã xác nhận prototype source và test files hiện diện**; tuy nhiên chưa có test execution record được xác nhận trong lượt review, interview notes/consent hoặc submission receipt trong workspace. Đây là trạng thái theo files nhìn thấy, không suy luận rằng nhóm chưa làm việc ngoài repo hoặc một cá nhân là tác giả.
 
 ## 2. Ưu tiên theo rubric vòng 1
 

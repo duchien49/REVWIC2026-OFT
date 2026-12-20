@@ -53,8 +53,8 @@ function read(url: URL): Response {
   if (path === '/api/decisions') {
     const input = historyQuery.safeParse(Object.fromEntries(query))
     if (!input.success) throw new LabError(400, 'Bộ lọc không hợp lệ.')
-    const { offset, result, search, action, limit, deviceId, runId } = input.data
-    return Response.json(store.history(offset, result, search, action, limit, deviceId, runId))
+    const { offset, result, search, action, limit, deviceId, runId, from, to } = input.data
+    return Response.json(store.history(offset, result, search, action, limit, deviceId, runId, from, to))
   }
   const input = recordQuery.safeParse(Object.fromEntries(query))
   if (!input.success) throw new LabError(400, 'Bộ lọc không hợp lệ.')

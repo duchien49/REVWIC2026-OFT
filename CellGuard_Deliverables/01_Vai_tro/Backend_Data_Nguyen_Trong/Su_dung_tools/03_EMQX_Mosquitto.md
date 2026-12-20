@@ -29,7 +29,7 @@ Tạo connection host/port/client ID/credential lab. Thử subscriber topic cho 
 - [ ] Cache/revoke delay rõ.
 - [ ] Không có allow-all authorizer sau HTTP.
 - [ ] Architecture khớp implementation.
-Nguồn: [EMQX authn](../../../02_References/Reference_Register.md#r16), [authz](../../../02_References/Reference_Register.md#r17), [chain](../../../02_References/Reference_Register.md#r18), [Mosquitto](../../../02_References/Reference_Register.md#r20), [MQTTX](../../../02_References/Reference_Register.md#r29).
+Nguồn: [EMQX authn](../../../03_So_khao/02_References/Reference_Register.md#r16), [authz](../../../03_So_khao/02_References/Reference_Register.md#r17), [chain](../../../03_So_khao/02_References/Reference_Register.md#r18), [Mosquitto](../../../03_So_khao/02_References/Reference_Register.md#r20), [MQTTX](../../../03_So_khao/02_References/Reference_Register.md#r29).
 ## Version note — kiểm tra EMQX ngày 17/12/2026
 
 Current docs mô tả authorization.ignore_backend_failures; từ 6.3.3 behavior phụ thuộc security profile và cấu hình explicit. No-match default cũng thay đổi giữa release. deny_action mặc định ignore làm operation im lặng bị bỏ; session cache hoặc subscription cũ có thể tiếp tục sau policy change. Do đó test thêm revoke khi đang subscribe và persistent session; đặt failure/no-match behavior rõ, rà chain, rồi lưu broker logs [R18]. Không coi một HTTP 500 của API là đủ bằng chứng deny.

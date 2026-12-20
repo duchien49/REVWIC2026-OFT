@@ -10,13 +10,16 @@ Bạn đảm nhiệm Project Lead/Systems coordination (M1) và Security/Researc
 4. [Vai trò M2](Vai_tro/M2_Research_Security.md)
 5. [GitHub, Zotero, Mermaid](Su_dung_tools/Cong_cu_nghien_cuu.md)
 
-## Bàn giao M1/M2 đã chuẩn bị ngày 17/12
+## Bàn giao M1/M2 và tiến độ cập nhật ngày 19/12
 
 - [Tổng quan lý thuyết, RQ/SQ và ma trận kiểm chứng](../../04_Nghien_cuu/03_M1_M2_Literature_Review_va_Question_Matrix.md)
 - [Kế hoạch outreach, lời mời và interview guide](../../04_Nghien_cuu/04_Outreach_Plan_va_Mau_phong_van.md)
 - [Rubric traceability](../../03_So_khao/01_Rubric_traceability.md)
+- [Bối cảnh thị trường Việt Nam và sổ bằng chứng](../../04_Nghien_cuu/05_Vietnam_5G_IIoT_Market_and_Evidence.md)
+- [Bản nháp thuyết minh Markdown](../../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md)
+- [Checklist hồ sơ](../../07_Ho_so_du_thi/02_Submission_Checklist.md)
 
-Mẫu liên hệ đã soạn, nhưng chỉ Hiền Đức mới có thể xác nhận rằng tin đã gửi và consent/evidence đã thu thập.
+Mẫu liên hệ đã soạn, nhưng chỉ Hiền Đức mới có thể xác nhận rằng tin đã gửi và consent/evidence đã thu thập. Hồ sơ vẫn thiếu xác nhận primary user evidence, trường/chủ đề portal, member contribution và submission receipt.
 
 ## Ưu tiên đến 31/12
 

@@ -1,6 +1,8 @@
 # Lộ trình đọc theo giai đoạn và vai trò
 
-## Giai đoạn 1 — Hoàn thiện hồ sơ (14–18/12)
+**Cập nhật 19/12/2026:** mốc đọc 14–18/12 dưới đây là lịch lịch sử. Hạn nộp sơ loại chính thức hiện là 31/12/2026 [R01]; ưu tiên các nguồn liên quan trực tiếp, đối chiếu code hiện tại và tránh đọc công cụ chưa dùng nếu không ảnh hưởng claim.
+
+## Giai đoạn 1 — Hoàn thiện hồ sơ (lịch cũ 14–18/12; phần còn lại cần chốt trước 29/12)
 
 | Thứ tự | Nguồn | Người chính | Ghi lại |
 |---|---|---|---|
@@ -11,15 +13,16 @@
 | 5 | MQTT, EMQX, Mosquitto [R14, R16–R20] | Nguyễn Trọng | Connect vs publish/subscribe auth, topics, broker feature limits |
 | 6 | Bối cảnh Việt Nam/bài liên quan [R12–R13] | Hiền Đức | Vendor self-report; claim chưa xác nhận |
 | 7 | MITRE ICS/NIST OT [R06, R09] | Hiền Đức | Threat scenarios có giới hạn an toàn |
+| 8 | Pegatron/Toshiba/VietnamNet + ITU/5G-ACIA + 2 survey học thuật [R12, R42–R47] | Hiền Đức | Bối cảnh Việt Nam, counterevidence, phân loại nguồn và giới hạn claim |
 
 Artifact: literature matrix gồm claim, source, loại nguồn, evidence, limitation, implication, trạng thái đọc.
 
-## Giai đoạn 2 — Prototype hẹp
+## Giai đoạn 2 — Prototype hẹp (code hiện đã có trong repo; còn review/verify)
 
-- Nguyễn Trọng: Python/venv/Paho, FastAPI, broker, SQLite; đọc R15–R25.
-- Quốc Vinh: MQTTX, React/Vite, scenario matrix; đọc R26–R29.
+- Nguyễn Trọng: Node/TypeScript/Next API, Aedes hooks, MQTT.js, Zod, SQLite; đọc [M3 stack guide](../../01_Vai_tro/Backend_Data_Nguyen_Trong/Su_dung_tools/01_Stack_Hien_hanh_Node_Next_Aedes_SQLite.md) và R48–R51.
+- Quốc Vinh: Next.js/React, dashboard data flow, simulator/ground truth, Playwright; đọc [M4 stack guide](../../01_Vai_tro/Frontend_Simulator_QA_Quoc_Vinh/Su_dung_tools/01_Stack_Hien_tai_Next_MQTT.md), R48–R52.
 - Hiền Đức: Mermaid, GitHub workflow, Zotero/citation audit; đọc R30–R33.
-- Docker Compose thêm sau khi từng service chạy riêng [R28].
+- Docker Compose không cần cho demo hiện tại; chỉ thêm nếu kiến trúc service sau này yêu cầu [R28].
 - Open5GS/UERANSIM, Prometheus, Wireshark là nâng cao; không để chúng chặn hồ sơ/MVP.
 
 ## Giai đoạn 3 — Nếu vào vòng phát triển

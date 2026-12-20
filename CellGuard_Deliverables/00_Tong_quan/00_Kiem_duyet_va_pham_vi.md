@@ -34,7 +34,7 @@ Trước khi phỏng vấn, chỉ dùng như **giả thuyết**, không viết t
 
 ## 4. Phạm vi
 
-**Trong phạm vi:** thiết bị MQTT giả lập/lab được phép; registry identity tầng app; trạng thái credential; quyền publish/subscribe; broker là PEP; FastAPI là PE/PA nếu tích hợp; rule-based monitoring; alert/audit; dashboard; so sánh static ACL; 5G thực/testbed khi có quyền và được ghi nhãn.
+**Trong phạm vi demo hiện có:** thiết bị MQTT giả lập/lab; application identity; state/publish policy; Aedes broker hooks là enforcement; Next.js route/controller + TypeScript policy; rule-based rate alert; SQLite decision/audit/run records; React dashboard; static ACL shadow comparison. FastAPI/EMQX/Mosquitto là phương án nghiên cứu cũ/chưa tích hợp. 5G thực/testbed chỉ được thử khi có quyền và ghi nhãn chính xác.
 
 **Ngoài phạm vi:** thay thế 5G AKA/SIM/5G Core/firewall/NAC/SIEM/OT platform; đọc SUPI/S-NSSAI/DNN hoặc dữ liệu nhà mạng khi chưa được cấp; tác động PLC/SCADA/dây chuyền; tự cô lập production; claim phát hiện mọi tấn công/production performance; quét, khai thác, gây nhiễu hoặc tạo tải lên hệ thống thật.
 

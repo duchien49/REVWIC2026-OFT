@@ -1,6 +1,17 @@
 import type { DatabaseSync, SQLOutputValue } from 'node:sqlite'
 import { labConfig } from '../../../../config/lab'
-import type { Alert, Audit, Decision, Device, History, Overview, Result, Stats } from '../dto/contracts'
+import type {
+  Alert,
+  Audit,
+  Decision,
+  Device,
+  History,
+  Overview,
+  Result,
+  RunRecord,
+  Scenario,
+  Stats,
+} from '../dto/contracts'
 import { openDatabase, summary } from '../infra/database'
 import { LabError } from '../middleware/local'
 import { device } from '../schemas/input'
@@ -112,6 +123,41 @@ export class Repository {
     })
   }
 
+  beginRun(run: RunRecord): void {
+    this.db
+      .prepare(
+        'INSERT INTO runs(id,startedAt,completedAt,status,scenarios,decisionCount,failureType) VALUES (?,?,?,?,?,?,?)',
+      )
+      .run(
+        run.id,
+        run.startedAt,
+        run.completedAt,
+        run.status,
+        JSON.stringify(run.scenarios),
+        run.decisionCount,
+        run.failureType,
+      )
+  }
+
+  finishRun(
+    id: string,
+    completedAt: string,
+    status: 'completed' | 'failed',
+    decisionCount: number | null,
+    failureType: string | null,
+  ): void {
+    this.db
+      .prepare("UPDATE runs SET completedAt=?,status=?,decisionCount=?,failureType=? WHERE id=? AND status='running'")
+      .run(completedAt, status, decisionCount, failureType, id)
+  }
+
+  runs(): RunRecord[] {
+    return this.db
+      .prepare('SELECT * FROM runs ORDER BY startedAt DESC')
+      .all()
+      .map((row) => ({ ...row, scenarios: JSON.parse(String(row.scenarios)) as Scenario[] })) as unknown as RunRecord[]
+  }
+
   history(
     offset: number,
     result: Result | 'all',
@@ -120,11 +166,28 @@ export class Repository {
     limit = 20,
     exactDevice = '',
     runId = '',
+    from = '',
+    to = '',
   ): History {
     const where = ` WHERE (?='all' OR result=?) AND (?='all' OR json_extract(value,'$.action')=?)
       AND (?='' OR device=?) AND (?='' OR json_extract(value,'$.runId')=?)
+      AND (?='' OR json_extract(value,'$.timestamp')>=?) AND (?='' OR json_extract(value,'$.timestamp')<=?)
       AND instr(lower(device||' '||json_extract(value,'$.topic')||' '||json_extract(value,'$.reason')||' '||json_extract(value,'$.runId')),lower(?))>0`
-    const params = [result, result, action, action, exactDevice, exactDevice, runId, runId, search]
+    const params = [
+      result,
+      result,
+      action,
+      action,
+      exactDevice,
+      exactDevice,
+      runId,
+      runId,
+      from,
+      from,
+      to,
+      to,
+      search,
+    ]
     const rows = this.db
       .prepare('SELECT id,value FROM decisions' + where + ' ORDER BY id DESC LIMIT ? OFFSET ?')
       .all(...params, limit, offset)
@@ -137,18 +200,23 @@ export class Repository {
       ` WHERE instr(deviceId,upper(?))>0` + (resource === 'alerts' ? ` AND (?='all' OR acknowledged=?)` : '')
     const params = resource === 'alerts' ? [search, filter, Number(filter === 'closed')] : [search]
     const table = resource === 'alerts' ? 'alerts' : 'audit'
-    const rows = this.db
-      .prepare(`SELECT * FROM ${table}${where} ORDER BY id DESC LIMIT ? OFFSET ?`)
-      .all(...params, limit, offset)
+    const select =
+      resource === 'alerts'
+        ? `SELECT alerts.*,json_extract(decisions.value,'$.windowStartAt') AS windowStartAt FROM alerts LEFT JOIN decisions ON decisions.id=alerts.id${where}`
+        : `SELECT * FROM ${table}${where}`
+    const order = resource === 'alerts' ? ' ORDER BY alerts.id DESC' : ' ORDER BY id DESC'
+    const rows = this.db.prepare(`${select}${order} LIMIT ? OFFSET ?`).all(...params, limit, offset)
     const count = this.db.prepare(`SELECT count(*) AS n FROM ${table}${where}`).get(...params)
     const items =
-      resource === 'alerts' ? rows.map((row) => ({ ...row, acknowledged: Boolean(row.acknowledged) })) : rows
+      resource === 'alerts'
+        ? rows.map((row) => ({ ...row, ruleId: 'publish_rate_window', acknowledged: Boolean(row.acknowledged) }))
+        : rows
     return { items, total: Number(count?.n) }
   }
 
   overview(full = false): Overview {
     const alerts = this.db
-      .prepare('SELECT * FROM alerts ORDER BY acknowledged,id DESC LIMIT ?')
+      .prepare("SELECT alerts.*,json_extract(decisions.value,'$.windowStartAt') AS windowStartAt FROM alerts LEFT JOIN decisions ON decisions.id=alerts.id ORDER BY alerts.acknowledged,alerts.id DESC LIMIT ?")
       .all(full ? -1 : 100)
     return {
       devices: this.devices(),
@@ -156,7 +224,10 @@ export class Repository {
         .prepare('SELECT id,value FROM decisions ORDER BY id DESC LIMIT ?')
         .all(full ? -1 : 40)
         .map(readDecision),
-      alerts: alerts.map((row) => ({ ...row, acknowledged: Boolean(row.acknowledged) }) as unknown as Alert),
+      alerts: alerts.map(
+        (row) =>
+          ({ ...row, ruleId: 'publish_rate_window', acknowledged: Boolean(row.acknowledged) }) as unknown as Alert,
+      ),
       audit: this.db
         .prepare('SELECT * FROM audit ORDER BY id DESC LIMIT ?')
         .all(full ? -1 : 100) as unknown as Audit[],
@@ -164,11 +235,31 @@ export class Repository {
     }
   }
 
-  export(): Overview & { source: string; baseline: string; config: typeof labConfig } {
+  export(): Overview & {
+    source: string
+    baseline: string
+    config: typeof labConfig
+    manifest: Record<string, string | number>
+    runs: RunRecord[]
+  } {
     return {
       source: 'Synthetic • localhost TCP • Aedes 2.1.0 • MQTT 5 QoS 1',
       baseline: 'Shadow static ACL, not a second broker run',
       config: labConfig,
+      manifest: {
+        generatedAt: new Date().toISOString(),
+        applicationVersion: process.env.npm_package_version ?? '0.1.0',
+        revision: process.env.CELLGUARD_REVISION ?? 'not-supplied',
+        node: process.version,
+        platform: process.platform,
+        architecture: process.arch,
+        environment: 'synthetic-loopback',
+        broker: 'Aedes 2.1.0; temporary localhost listener',
+        mqtt: 'MQTT 5.0; QoS 1',
+        runCount: Number(this.db.prepare('SELECT count(*) AS n FROM runs').get()?.n ?? 0),
+        decisionCount: Number(this.db.prepare('SELECT count(*) AS n FROM decisions').get()?.n ?? 0),
+      },
+      runs: this.runs(),
       ...this.overview(true),
     }
   }

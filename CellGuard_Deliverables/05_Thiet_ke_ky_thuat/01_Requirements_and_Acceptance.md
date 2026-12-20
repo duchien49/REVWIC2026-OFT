@@ -2,6 +2,8 @@
 
 **Trạng thái:** baseline thiết kế; chưa đồng nghĩa đã triển khai.
 
+Rà code ngày 19/12: dashboard, simulator, Aedes policy hooks, SQLite, alerts/audit/export và test source có trong repo. Chưa có test execution evidence được xác nhận; cột acceptance dưới đây không được hiểu là pass nếu không có log. Tham chiếu triển khai: [kiến trúc hiện hành](../00_Tong_quan/02_Kien_truc_hien_hanh.md).
+
 ## Functional requirements
 
 | ID | Yêu cầu | Ưu tiên | Acceptance evidence |

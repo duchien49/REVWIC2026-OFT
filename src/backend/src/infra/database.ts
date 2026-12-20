@@ -20,6 +20,10 @@ export function openDatabase(path: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS audit (
       id INTEGER PRIMARY KEY, timestamp TEXT, deviceId TEXT, actor TEXT, before TEXT, after TEXT
     );
+    CREATE TABLE IF NOT EXISTS runs (
+      id TEXT PRIMARY KEY, startedAt TEXT NOT NULL, completedAt TEXT, status TEXT NOT NULL,
+      scenarios TEXT NOT NULL, decisionCount INTEGER DEFAULT 0, failureType TEXT
+    );
   `)
   return db
 }

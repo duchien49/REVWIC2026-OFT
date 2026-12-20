@@ -15,4 +15,4 @@ Client connect, authenticate, sau đó publish/subscribe; broker thi hành. Paho
 - Vì sao test subscribe lẫn publish?
 - Device active nhưng topic lạ thì policy nào quyết định?
 - Nếu authz API lỗi, broker xử lý thế nào?
-Nguồn: [MQTT](../../../02_References/Reference_Register.md#r14), [Paho](../../../02_References/Reference_Register.md#r15).
+Nguồn: [MQTT](../../../03_So_khao/02_References/Reference_Register.md#r14), [Paho](../../../03_So_khao/02_References/Reference_Register.md#r15).

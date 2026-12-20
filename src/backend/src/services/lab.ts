@@ -73,14 +73,35 @@ export class Lab {
 
   private async simulate(inputs: [Device, Scenario][]): Promise<Decision[]> {
     const runId = randomUUID().slice(0, 12)
-    const trials = inputs.map(([device, scenario]) => prepare(device, scenario, runId))
-    const meter = this.meter.fork()
-    const decisions = await exchange(trials, meter)
-    const events = this.store.save(
-      decisions,
-      inputs.map(([device]) => device),
-    )
-    this.meter = meter
-    return events
+    this.store.beginRun({
+      id: runId,
+      startedAt: new Date().toISOString(),
+      completedAt: null,
+      status: 'running',
+      scenarios: inputs.map(([, scenario]) => scenario),
+      decisionCount: 0,
+      failureType: null,
+    })
+    try {
+      const trials = inputs.map(([device, scenario]) => prepare(device, scenario, runId))
+      const meter = this.meter.fork()
+      const decisions = await exchange(trials, meter)
+      const events = this.store.save(
+        decisions,
+        inputs.map(([device]) => device),
+      )
+      this.store.finishRun(runId, new Date().toISOString(), 'completed', events.length, null)
+      this.meter = meter
+      return events
+    } catch (error) {
+      this.store.finishRun(
+        runId,
+        new Date().toISOString(),
+        'failed',
+        null,
+        error instanceof Error ? error.name : 'UnknownError',
+      )
+      throw error
+    }
   }
 }

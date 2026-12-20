@@ -5,6 +5,6 @@ M3 sở hữu luồng MQTT request → policy decision → persistence/audit. Ư
 2. [Policy enforcement](Ly_thuyet/02_Policy_Enforcement.md)
 3. [Data, secrets, audit](Ly_thuyet/03_Data_Secrets_Audit.md)
 4. [Vai trò M3](Vai_tro/M3_Backend_Data.md)
-5. Tools: [Python/Paho](Su_dung_tools/01_Python_Paho.md), [FastAPI](Su_dung_tools/02_FastAPI.md), [broker](Su_dung_tools/03_EMQX_Mosquitto.md), [DB/Compose](Su_dung_tools/04_Database_Docker.md).
+5. Tools: [stack backend đang chạy](Su_dung_tools/01_Stack_Hien_hanh_Node_Next_Aedes_SQLite.md). Python/Paho, FastAPI, EMQX/Mosquitto và Docker bên dưới là tài liệu lựa chọn/so sánh cũ, không phải stack demo hiện hành.
 ## Bàn giao đầu tiên
-Device registry + policy decision service; API schema/docs; broker decision; schema; allow/deny evidence; logs không chứa secret.
+Trong repo đã có API/controller, Zod schema, registry/policy, Aedes enforcement, SQLite audit/run store và export. Xem [kiến trúc hiện hành](../../00_Tong_quan/02_Kien_truc_hien_hanh.md); còn phải review migration/run records/failure handling và lưu test results ở commit cuối.

@@ -11,7 +11,7 @@ Trang `/rev-wic` là bản đối chiếu nội bộ, không phải biểu mẫu
 
 ## Kiến trúc và tái lập
 
-Next.js nhận yêu cầu từ UI, mở broker Aedes tạm thời ở cổng TCP ngẫu nhiên trên 127.0.0.1. Client MQTT.js dùng khóa ngẫu nhiên theo lượt; lab không cấp phát credential lâu dài. Broker kiểm tra CONNECT và quyền PUBLISH/SUBSCRIBE. Client quan sát nhận telemetry, đối chiếu run ID, thiết bị, số thứ tự và topic. Phiên kết thúc sau lượt, không kiểm chứng việc cắt phiên dài hạn. Chỉ ghi lượt hoàn chỉnh vào SQLite; lỗi thử nghiệm phải ghi nhận riêng khi báo cáo. ACL tĩnh là đối chứng tính trên cùng yêu cầu, không phải hai lần đo broker độc lập.
+Next.js nhận yêu cầu từ UI, mở broker Aedes tạm thời ở cổng TCP ngẫu nhiên trên 127.0.0.1. Client MQTT.js dùng khóa ngẫu nhiên theo lượt; lab không cấp phát credential lâu dài. Broker kiểm tra CONNECT và quyền PUBLISH/SUBSCRIBE. Client quan sát nhận telemetry, đối chiếu run ID, thiết bị, số thứ tự và topic. Phiên kết thúc sau lượt, không kiểm chứng việc cắt phiên dài hạn. SQLite ghi decisions sau exchange được observer xác nhận và bảng `runs` giữ trạng thái `running/completed/failed`; run lỗi chỉ lưu class lỗi, không lưu error message/secret. ACL tĩnh là đối chứng tính trên cùng yêu cầu, không phải hai lần đo broker độc lập.
 
 - `GET /health` kiểm tra API và truy vấn SQLite. `on-demand` không phải một broker chạy thường trực.
 - `GET /api/lab` lấy ảnh chụp hiện tại; `?view=export` xuất lịch sử JSON. `POST /api/lab`: `bootstrap`, `run`, `fleet`.
@@ -19,7 +19,7 @@ Next.js nhận yêu cầu từ UI, mở broker Aedes tạm thời ở cổng TCP
 - `GET /api/decisions`: phân trang, lọc `action`, `result`, `search`, `deviceId`, `runId`. `GET /api/audit`, `GET /api/alerts`, `POST /api/alerts`: `ack`.
 - Ghi từ UI cùng origin, JSON, header `X-CellGuard: lab`. Đây không phải xác thực tài khoản. Chỉ dùng trên máy cá nhân tin cậy.
 
-Ghi phiên bản mã, môi trường, tải, số lần chạy, lỗi, giới hạn, cấu hình và file JSON. Chỉ số latency là thời gian thực thi hàm chính sách, không phải độ trễ đầu cuối hay hiệu năng vô tuyến. Zone là trường cấu hình logic, không phải định vị hoặc chuyển giao giữa cell. Không dùng kết quả localhost để khẳng định hiệu năng mạng.
+Export JSON có manifest version/revision nếu cung cấp, Node, OS/platform, kiến trúc, loopback/Aedes/MQTT/QoS, config, counts và run status. Người chạy cần ghi thêm CPU/RAM, operator, tải, repetitions, transport, command, lỗi quan sát được, giới hạn và file JSON. Chỉ số latency là thời gian thực thi hàm chính sách, không phải độ trễ đầu cuối hay hiệu năng vô tuyến. Metrics dashboard tích lũy qua SQLite và có thể trộn run/scenario; chưa phải controlled comparison. Zone là trường cấu hình logic, không phải định vị hoặc handover giữa cell. Không dùng kết quả localhost để khẳng định hiệu năng mạng.
 
 ## Khai báo trước khi nộp
 

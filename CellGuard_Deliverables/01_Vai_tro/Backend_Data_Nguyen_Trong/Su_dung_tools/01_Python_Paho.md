@@ -56,4 +56,4 @@ client.loop_stop()
 ## Lỗi thường gặp
 Không chạy network loop; publish trước khi connect; không chờ publish hoàn tất; dùng trùng client_id; nhầm local queue acceptance với broker authorization; hard-code password.
 
-Nguồn: [Python venv](../../../02_References/Reference_Register.md#r22), [Paho](../../../02_References/Reference_Register.md#r15), [MQTT](../../../02_References/Reference_Register.md#r14).
+Nguồn: [Python venv](../../../03_So_khao/02_References/Reference_Register.md#r22), [Paho](../../../03_So_khao/02_References/Reference_Register.md#r15), [MQTT](../../../03_So_khao/02_References/Reference_Register.md#r14).

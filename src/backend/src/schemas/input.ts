@@ -33,4 +33,13 @@ export const historyQuery = pageQuery.extend({
     .string()
     .regex(/^[a-f0-9-]{12}$/)
     .optional(),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
+}).superRefine((query, context) => {
+  if (Boolean(query.from) !== Boolean(query.to)) {
+    context.addIssue({ code: 'custom', message: 'Cần cung cấp đồng thời from và to.', path: ['from'] })
+  }
+  if (query.from && query.to && query.from > query.to) {
+    context.addIssue({ code: 'custom', message: 'from phải trước hoặc bằng to.', path: ['from'] })
+  }
 })

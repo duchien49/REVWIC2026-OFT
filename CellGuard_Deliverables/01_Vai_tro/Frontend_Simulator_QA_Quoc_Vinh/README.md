@@ -8,8 +8,8 @@ M4 sở hữu góc nhìn người dùng, dashboard MVP, simulator/scenario runne
 2. [Simulator, scenario và ground truth](Ly_thuyet/02_Simulator_Ground_Truth.md)
 3. [QA metrics và reproducibility](Ly_thuyet/03_QA_Metrics.md)
 4. [Vai trò M4](Vai_tro/M4_Frontend_Simulator_QA.md)
-5. Tools: [React/Vite](Su_dung_tools/01_React_Vite.md), [MQTTX/scenario QA](Su_dung_tools/02_MQTTX_Scenario_QA.md), [lab tools tùy chọn](Su_dung_tools/03_Optional_5G_Observability.md).
+5. Tools: [stack hiện tại](Su_dung_tools/01_Stack_Hien_tai_Next_MQTT.md), [MQTTX và scenario QA](Su_dung_tools/02_MQTTX_Scenario_QA.md), [lab tools tùy chọn](Su_dung_tools/03_Optional_5G_Observability.md).
 
 ## Bàn giao đầu tiên
 
-Wireframe, dashboard device/alerts/audit, synthetic simulator, scenario registry, test evidence, screenshots/logs, issue list. Chốt API shape với Nguyễn Trọng.
+Trong repo đã có dashboard, simulator synthetic, scenario config, trang alert/history/metrics và các bộ test unit/integration/E2E. Xem [tiến độ M4 ngày 19/12/2026](04_Tien_do_M4_2026-12-19.md) để phân biệt phần code có mặt với phần chưa được kiểm chứng. Bàn giao còn lại: review UI thủ công, chạy/lưu QA evidence, ảnh demo đã scrub, danh sách lỗi và xác nhận phần việc cá nhân với nhóm.

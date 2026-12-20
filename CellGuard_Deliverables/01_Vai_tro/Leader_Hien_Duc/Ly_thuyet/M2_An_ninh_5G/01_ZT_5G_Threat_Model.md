@@ -57,4 +57,4 @@ Gồm rule id/name, device, action/topic đã lọc, timestamp, observed count, 
 
 ## Nguồn
 
-[NIST SP 800-207](../../../../02_References/Reference_Register.md#r02), [NISTIR 8259A](../../../../02_References/Reference_Register.md#r04), [3GPP TS 33.501](../../../../02_References/Reference_Register.md#r05), [NIST SP 800-82](../../../../02_References/Reference_Register.md#r06), [ATT&CK ICS](../../../../02_References/Reference_Register.md#r09).
+[NIST SP 800-207](../../../../03_So_khao/02_References/Reference_Register.md#r02), [NISTIR 8259A](../../../../03_So_khao/02_References/Reference_Register.md#r04), [3GPP TS 33.501](../../../../03_So_khao/02_References/Reference_Register.md#r05), [NIST SP 800-82](../../../../03_So_khao/02_References/Reference_Register.md#r06), [ATT&CK ICS](../../../../03_So_khao/02_References/Reference_Register.md#r09).

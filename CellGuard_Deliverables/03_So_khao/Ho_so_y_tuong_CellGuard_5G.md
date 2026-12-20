@@ -1,4 +1,8 @@
-# CELLGUARD 5G — Bản thuyết minh ý tưởng dự thảo
+# ⚠ Bản nháp lịch sử — đã được thay thế
+
+**Không dùng nội dung phía dưới để nộp:** bản này được viết trước khi repository demo hiện tại được kiểm tra và còn nhắc Python/Paho/FastAPI/Vite hoặc broker chưa chốt. Dùng bản Markdown hiện hành tại [07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md](../07_Ho_so_du_thi/01_Thuyet_minh_y_tuong_ban_nhap.md), đã cập nhật theo code Next.js/MQTT.js/Aedes và nguồn Việt Nam.
+
+# CELLGUARD 5G — Bản thuyết minh ý tưởng dự thảo (archived)
 
 **Team 04 · Phiên bản dự thảo 0.2 · 17/12/2026**  
 **Trạng thái:** nội dung nền đã soạn; nhóm cần kiểm tra tên trường/thông tin thành viên trên cổng đăng ký và cập nhật evidence phỏng vấn nếu có. Đây là Markdown làm việc, cần đối chiếu mẫu BTC trước khi nộp.
@@ -71,6 +75,6 @@ Một prototype chạy trên IP/lab trước chỉ kiểm chứng logic MQTT/pol
 
 ## Tài liệu tham khảo chính
 
-[R01] REV WIC 2026; [R02] NIST SP 800-207; [R04] NISTIR 8259A; [R05] 3GPP TS 33.501; [R12] Viettel High Tech 5G Private/Toshiba; [R17–R20] broker docs; [R38–R41] vendor product docs. Thông tin đầy đủ và link tại [Reference Register](../02_References/Reference_Register.md).
+[R01] REV WIC 2026; [R02] NIST SP 800-207; [R04] NISTIR 8259A; [R05] 3GPP TS 33.501; [R12] Viettel High Tech 5G Private/Toshiba; [R17–R20] broker docs; [R38–R41] vendor product docs. Thông tin đầy đủ và link tại [Reference Register](02_References/Reference_Register.md).
 
 > **Điểm cần nhóm xác nhận trước khi nộp:** tên trường và nhóm chủ đề theo form; evidence phỏng vấn nếu đã có; quyết định broker; người được phỏng vấn có cho phép dùng quote hay không; version cuối của các nguồn.

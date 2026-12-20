@@ -1,14 +1,14 @@
 # Tổng quan lý thuyết, câu hỏi nghiên cứu và ma trận kiểm chứng
 
-**Phụ trách:** Hiền Đức — M1 (Project Lead) và M2 (Research & Security)  
-**Phiên bản:** 1.0 · **Ngày rà soát:** 17/12/2026  
-**Trạng thái:** nền tảng nghiên cứu đã soạn; chưa có dữ liệu phỏng vấn hay kết quả thử nghiệm trong workspace.
+**Phụ trách:** Hiền Đức — M1 (Project Lead) và M2 (Research & Security)
+**Phiên bản:** 1.1 · **Ngày rà soát:** 19/12/2026
+**Trạng thái:** nền tảng nghiên cứu và prototype source hiện có; chưa có interview evidence hoặc test execution record được xác nhận trong lần rà soát này.
 
 ## 1. Mục đích và giới hạn
 
 Tài liệu này khóa cách diễn đạt học thuật cho CellGuard 5G: nêu câu hỏi có thể kiểm chứng, phân biệt tri thức nền với giả thuyết và đề xuất cách đánh giá trong lab. Đây là **rapid, scoped literature review** phục vụ thiết kế đề tài, không phải systematic review: chưa đăng ký protocol, chưa truy vấn nhiều cơ sở dữ liệu có quy trình tái lập, chưa sàng lọc hai người độc lập, nên không tuyên bố tổng quan bao quát toàn bộ lĩnh vực.
 
-Phạm vi nghiên cứu dự kiến là một nguyên mẫu bảo vệ luồng **telemetry MQTT chỉ đọc** từ thiết bị/gateway AGV giả lập trong nhà máy. CellGuard nghiên cứu danh tính ở tầng ứng dụng, policy publish/subscribe theo topic và cảnh báo dựa trên rule. Không gửi lệnh điều khiển AGV/PLC, không triển khai 5G Core, không thay thế cơ chế xác thực thuê bao 5G, không dùng mạng sản xuất. Kịch bản AGV là lựa chọn để kiểm chứng giả thuyết; ví dụ triển khai 5G riêng tại Toshiba do Viettel High Tech công bố chỉ hỗ trợ bối cảnh ứng dụng, không xác nhận pain point, khả năng tích hợp hay nhu cầu thị trường [R12].
+Phạm vi nghiên cứu là một nguyên mẫu lab bảo vệ luồng **telemetry MQTT chỉ đọc** từ thiết bị/gateway AGV giả lập. Code hiện chạy Next.js/React, MQTT.js, broker Aedes, TypeScript policy và SQLite trên loopback; kiến trúc thực tế tại [02_Kien_truc_hien_hanh](../00_Tong_quan/02_Kien_truc_hien_hanh.md). CellGuard nghiên cứu identity tầng ứng dụng, quyền publish/subscribe theo topic và cảnh báo rule. Không gửi lệnh điều khiển AGV/PLC, không triển khai 5G Core, không thay thế xác thực thuê bao 5G, không dùng mạng sản xuất. Kịch bản AGV là lựa chọn để kiểm chứng giả thuyết; ví dụ triển khai 5G riêng tại Toshiba do Viettel High Tech công bố chỉ hỗ trợ bối cảnh ứng dụng, không xác nhận pain point, khả năng tích hợp hay nhu cầu thị trường [R12].
 
 ## 2. Câu hỏi và mục tiêu đo lường
 
@@ -30,7 +30,7 @@ Phạm vi nghiên cứu dự kiến là một nguyên mẫu bảo vệ luồng *
 - **H2:** Các rule được định trước có thể phát hiện một phần sai lệch tổng hợp đã gắn nhãn; tỷ lệ cảnh báo sai phụ thuộc ngưỡng, tải và phân bố dữ liệu.
 - **H3:** Đường đi qua policy service/monitor có thể làm thay đổi latency so với static ACL; độ lớn và tính chấp nhận được phải đo, không dự đoán trước.
 
-Không viết H1–H3 như kết quả đã đạt. Nếu chưa có prototype, hồ sơ chỉ mô tả chúng là giả thuyết và kế hoạch đánh giá.
+Không viết H1–H3 như kết quả đã đạt. Prototype source có trong repo, nhưng H1–H3 vẫn là giả thuyết cho đến khi có raw run evidence và phân tích được kiểm tra.
 
 ## 3. Tổng hợp nền tảng lý thuyết
 
@@ -58,7 +58,7 @@ Trong phạm vi này, “behavior alert” là cảnh báo rule-based dựa trê
 
 | Mệnh đề | Nguồn hiện có | Mức hỗ trợ | Cách viết được chấp nhận |
 |---|---|---|---|
-| 5G riêng có ví dụ triển khai công nghiệp được công bố tại Việt Nam | Thông cáo Viettel High Tech về Toshiba [R12] | Bối cảnh một dự án, nguồn từ nhà cung cấp | “Viettel High Tech công bố…” |
+| 5G riêng có ví dụ triển khai công nghiệp được công bố tại Việt Nam | Thông cáo Viettel High Tech về Toshiba [R12], tin Pegatron qua cổng MIC [R42] | Hai ví dụ sự kiện; một nguồn nhà cung cấp, một nguồn nhà nước tường thuật | “Viettel High Tech công bố…” / “cổng MIC tường thuật…”; không suy rộng adoption |
 | An ninh thiết bị IoT cần xem xét các năng lực nền tảng | NISTIR 8259A [R04] | Hướng dẫn kỹ thuật | “NIST đề xuất baseline làm điểm khởi đầu…” |
 | 5G System có kiến trúc/thủ tục bảo mật riêng | 3GPP TS 33.501 [R05] | Tiêu chuẩn viễn thông; ghi release/clause cụ thể | “TS 33.501 quy định…” |
 | MQTT dùng mô hình publish/subscribe và QoS là delivery semantics | OASIS MQTT 5.0 [R14] | Tiêu chuẩn giao thức | “MQTT định nghĩa…”; không đồng nhất QoS với authorization |
@@ -85,24 +85,26 @@ Trong phạm vi này, “behavior alert” là cảnh báo rule-based dựa trê
 4. Đọc OASIS MQTT 5.0 mục 5.4.2 và phần CONNECT/PUBLISH/SUBSCRIBE; phân biệt protocol rules với broker implementation [R14].
 5. Dùng docs broker đúng version/edition để điền authorization chain, no-match, backend failure, cache và session revoke vào ADR, sau khi M3 xác nhận bản chạy [R17–R20].
 6. Với R13, chỉ cập nhật related-work sau khi có toàn văn và đọc method, data, baselines, metrics, limitations; trước đó chỉ để trạng thái metadata-only [R13].
-7. Sau mỗi nguồn, ghi tác giả/cơ quan, năm/version, URL, ngày truy cập, phần đọc, claim hỗ trợ và giới hạn vào [Evidence Register](01_Evidence_Register.md) hoặc [Reference Register](../02_References/Reference_Register.md).
+7. Sau mỗi nguồn, ghi tác giả/cơ quan, năm/version, URL, ngày truy cập, phần đọc, claim hỗ trợ và giới hạn vào [Evidence Register](01_Evidence_Register.md) hoặc [Reference Register](../03_So_khao/02_References/Reference_Register.md).
 
 ## 7. Nguồn chính
 
 - [R02 — NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
 - [R04 — NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline](https://csrc.nist.gov/pubs/ir/8259/a/final)
 - [R05 — 3GPP TS 33.501, specification details and versions](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3169)
-- [R12 — Viettel High Tech, triển khai 5G Private tại Toshiba](https://viettelhightech.com/viettel-high-tech-trien-khai-thanh-cong-mang-5g-private-tai-nha-may-toshiba)
+- [R12 — Viettel High Tech, triển khai 5G Private tại Toshiba](https://viettelhightech.com.vn/viettel-high-tech-trien-khai-thanh-cong-mang-5g-private-tai-nha-may-toshiba)
+- [R42 — Cổng Make in Viet Nam/MIC, Pegatron dùng 5G riêng](https://makeinvietnam.mic.gov.vn/baiviet/Doi-tac-Apple-dung-mang-rieng-5G-tai-Viet-Nam-BW7Tdoq9Ke)
+- [R43–R47 — ITU-T, 5G-ACIA, IEEE/Sensors surveys và VietnamNet](../03_So_khao/02_References/Reference_Register.md#r43)
 - [R13 — DOI 10.1016/j.comcom.2026.108634](https://doi.org/10.1016/j.comcom.2026.108634) — metadata đã ghi nhận; chưa đọc toàn văn.
 - [R14 — OASIS MQTT Version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
-- [R17–R20 — Broker docs và license notes](../02_References/Reference_Register.md)
+- [R17–R20 — Broker docs và license notes](../03_So_khao/02_References/Reference_Register.md)
 - [R23 — scikit-learn model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
-- [R38–R41 — vendor prior-art docs](../02_References/Reference_Register.md)
+- [R38–R41 — vendor prior-art docs](../03_So_khao/02_References/Reference_Register.md)
 
-## 8. Trạng thái học thuật tại ngày 17/12
+## 8. Trạng thái học thuật tại ngày 19/12
 
-- **Hoàn tất trong workspace:** phạm vi nghiên cứu, RQ/SQ, giả thuyết chưa kiểm chứng, lý thuyết nền, cách đo, giới hạn claim, thứ tự đọc và ma trận bằng chứng.
-- **Chưa thể hoàn tất thay nhóm:** đọc toàn văn bài R13 nếu không truy cập được; xác nhận nhu cầu người dùng; biết chính xác trường/nhóm ngành; xác minh broker sẽ chạy; tạo kết quả thực nghiệm. Đây là dữ kiện thực tế cần thành viên cung cấp, không thể suy đoán hoặc tạo giả.
+- **Hoàn tất trong workspace:** phạm vi nghiên cứu, RQ/SQ, giả thuyết chưa kiểm chứng, lý thuyết nền, cách đo, giới hạn claim, ma trận bằng chứng, review thị trường Việt Nam, draft proposal Markdown và source prototype.
+- **Chưa thể hoàn tất thay nhóm:** xác nhận nhu cầu người dùng/consent; điền trường/chủ đề portal; xác nhận authorship/contribution; chạy và lưu kết quả test; đọc toàn văn R13 trước khi mô tả method/result. Đây là dữ kiện thực tế cần thành viên cung cấp, không thể suy đoán hoặc tạo giả.
 - **Điều kiện cập nhật:** mọi kết quả mới cần raw evidence, ngày, cấu hình/phiên bản, người ghi nhận và giới hạn suy rộng; mọi thay đổi RQ cần phản ánh đồng bộ trong proposal, requirements, scenario matrix và rubric traceability.
 
 ### Prompt hỗ trợ đọc toàn văn R13

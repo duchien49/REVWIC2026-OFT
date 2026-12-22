@@ -19,7 +19,7 @@ export function Simulator({ devices, selected, select, busy, open, execute }: Si
     const response = await execute(
       fleet ? { type: 'fleet', size } : { type: 'run', deviceId: selected, scenario },
     )
-    if (response) open({ kind: 'events', events: response.events })
+    if (response) open({ kind: 'events', events: response.events, run: response.run })
   }
   return (
     <section className="panel simulator">
@@ -84,6 +84,11 @@ export function Simulator({ devices, selected, select, busy, open, execute }: Si
                 ))}
               </select>
             </div>
+            {scenario === 'recovery' && (
+              <small className="muted">
+                8 mẫu sinh cách nhau 1 giây, gửi dồn khi kết nối. Không ngắt mạng thật.
+              </small>
+            )}
           </label>
         </>
       )}

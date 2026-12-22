@@ -1,11 +1,13 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import {
   ArrowUpRight,
   BookOpen,
   ChartNoAxesCombined,
+  CircleCheck,
   CircleHelp,
   Cpu,
   Download,
@@ -16,11 +18,13 @@ import {
   X,
 } from 'lucide-react'
 import type { Dialog, Page } from '../types/ui'
+import { clock } from '../entities/labels'
 import { useLab } from '../hooks/useLab'
 import { Dialogs } from '../components/Dialogs'
 import { ThemeSwitch } from '../components/ThemeSwitch'
 import { Overview } from './Overview'
 import { Alerts, Devices, History, Metrics } from './Records'
+import '../styles/feedback.css'
 
 const pages = {
   overview: { label: 'Tổng quan', title: 'Tổng quan an ninh', icon: LayoutDashboard, screen: Overview },
@@ -30,6 +34,18 @@ const pages = {
   metrics: { label: 'Đánh giá', title: 'Đánh giá chính sách', icon: ChartNoAxesCombined, screen: Metrics },
 }
 
+function Success({ message, dismiss }: { message: string; dismiss: () => void }) {
+  return (
+    <div className="lab-feedback" role="status" aria-label="Kết quả thao tác">
+      <CircleCheck aria-hidden="true" />
+      <span>{message}</span>
+      <button className="icon" onClick={dismiss} aria-label="Ẩn thông báo">
+        <X />
+      </button>
+    </div>
+  )
+}
+
 export function Dashboard() {
   const [page, setPage] = useState<Page>('overview')
   const [current, setCurrent] = useState<Dialog>()
@@ -37,22 +53,30 @@ export function Dashboard() {
   const [session, setSession] = useState(0)
   const [filter, setFilter] = useState('all')
   const context = useRef(0)
-  const { data, error, busy, execute, clearError, disconnected } = useLab()
+  const workspace = useRef<HTMLElement>(null)
+  const [feedbackHost, setFeedbackHost] = useState<HTMLDialogElement | null>(null)
+  const { data, error, success, busy, execute, clearError, clearSuccess, disconnected, lastSyncedAt } =
+    useLab()
+  const warning = disconnected ? 'Mất kết nối. Dữ liệu có thể đã cũ.' : ''
+  const problem = [error, warning].filter(Boolean).join(' ')
+  const feedback = success && <Success message={success} dismiss={clearSuccess} />
+
+  function changeDialog(next?: Dialog) {
+    context.current++
+    setFeedbackHost(null)
+    setCurrent(next)
+  }
   function navigate(next: Page, initialResult = 'all') {
     if (page === next && !current) return
-    context.current++
-    clearError()
+    changeDialog()
     setFilter(initialResult)
     setPage(next)
-    setCurrent(undefined)
     window.scrollTo(0, 0)
   }
   const revision = context.current
   const open = (modal: Dialog) => {
     if (revision !== context.current) return
-    context.current++
-    clearError()
-    setCurrent(modal)
+    changeDialog(modal)
   }
   const Screen = pages[page].screen
   const actions = { execute, open, busy }
@@ -91,9 +115,9 @@ export function Dashboard() {
           <span className="team-mark">04</span>
           <span>
             Team 04
-            <small className={error ? 'red' : 'green'}>
+            <small className={problem ? 'red' : 'green'}>
               <i className="dot" />
-              {error ? 'Kiểm tra lab' : !data ? 'Khởi tạo' : busy ? 'Đang chạy' : 'Lab sẵn sàng'}
+              {problem ? 'Kiểm tra lab' : !data ? 'Khởi tạo' : busy ? 'Đang chạy' : 'Lab sẵn sàng'}
             </small>
           </span>
         </button>
@@ -139,13 +163,20 @@ export function Dashboard() {
           </Link>
         </div>
       </aside>
-      <main className="workspace">
+      <main className="workspace" ref={workspace}>
         <div className="lab-strip">
           <Radio />
           <span>
             Phòng lab 5G <i>/</i> Nhà máy mô phỏng
           </span>
-          <small>MQTT · localhost</small>
+          <div className="lab-sync">
+            <small>MQTT · localhost</small>
+            {lastSyncedAt && (
+              <span className="muted">
+                Đồng bộ lần cuối: <time dateTime={lastSyncedAt}>{clock(lastSyncedAt)}</time>
+              </span>
+            )}
+          </div>
         </div>
         <div className="row heading">
           <h1>
@@ -165,19 +196,20 @@ export function Dashboard() {
             <span>Xuất dữ liệu</span>
           </a>
         </div>
-        {error && !current && (
+        {problem && !current && (
           <div className="row error" role="alert">
-            {error}
-            <button className="link" onClick={() => execute({ type: 'bootstrap' })}>
+            <span>{problem}</span>
+            <button className="link" disabled={busy} onClick={() => execute({ type: 'bootstrap' })}>
               {data ? 'Tải lại dữ liệu' : 'Thử lại'}
             </button>
-            {data && !disconnected && (
+            {data && error && (
               <button className="icon" onClick={clearError} aria-label="Đóng lỗi">
                 <X />
               </button>
             )}
           </div>
         )}
+        {!current && feedback}
         {data ? (
           <Screen
             key={`${page}-${session}`}
@@ -197,15 +229,17 @@ export function Dashboard() {
         )}
         {data && current && (
           <Dialogs
-            {...actions}
+            busy={busy}
+            open={open}
+            execute={(op) => {
+              // A native modal makes the rest of the page inert. Only target the dialog that sent the command.
+              setFeedbackHost(workspace.current?.querySelector<HTMLDialogElement>('dialog[open]') ?? null)
+              return execute(op)
+            }}
             data={data}
             current={current}
-            close={() => {
-              context.current++
-              setCurrent(undefined)
-              clearError()
-            }}
-            error={error}
+            close={() => changeDialog()}
+            error={feedbackHost ? problem : warning}
             select={(id) => {
               setSelected(id)
               setSession((s) => s + 1)
@@ -213,6 +247,7 @@ export function Dashboard() {
             }}
           />
         )}
+        {feedback && feedbackHost && createPortal(feedback, feedbackHost)}
         <footer>
           CellGuard 5G · Team 04 <span>MQTT qua localhost · Dữ liệu mô phỏng, không phải mạng 5G thực</span>
         </footer>

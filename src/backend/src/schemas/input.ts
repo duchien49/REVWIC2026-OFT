@@ -25,21 +25,27 @@ export const pageQuery = z.object({
   search: z.string().trim().max(80).default(''),
 })
 export const recordQuery = pageQuery.extend({ result: z.enum(['all', 'open', 'closed']).default('all') })
-export const historyQuery = pageQuery.extend({
-  result: z.enum(['allow', 'deny', 'all']).default('all'),
-  action: z.enum(['all', 'publish', 'connect', 'subscribe']).default('all'),
-  deviceId: deviceId.optional(),
-  runId: z
-    .string()
-    .regex(/^[a-f0-9-]{12}$/)
-    .optional(),
-  from: z.string().datetime().optional(),
-  to: z.string().datetime().optional(),
-}).superRefine((query, context) => {
-  if (Boolean(query.from) !== Boolean(query.to)) {
-    context.addIssue({ code: 'custom', message: 'Cần cung cấp đồng thời from và to.', path: ['from'] })
-  }
-  if (query.from && query.to && query.from > query.to) {
-    context.addIssue({ code: 'custom', message: 'from phải trước hoặc bằng to.', path: ['from'] })
-  }
-})
+const utcTimestamp = z
+  .string()
+  .datetime()
+  .transform((value) => new Date(value).toISOString())
+const runId = z.string().regex(/^[a-f0-9-]{12}$/)
+export const runQuery = pageQuery.extend({ runId: runId.optional() })
+export const evidenceQuery = z.object({ alertId: z.coerce.number().int().positive() })
+export const historyQuery = pageQuery
+  .extend({
+    result: z.enum(['allow', 'deny', 'all']).default('all'),
+    action: z.enum(['all', 'publish', 'connect', 'subscribe']).default('all'),
+    deviceId: deviceId.optional(),
+    runId: runId.optional(),
+    from: utcTimestamp.optional(),
+    to: utcTimestamp.optional(),
+  })
+  .superRefine((query, context) => {
+    if (Boolean(query.from) !== Boolean(query.to)) {
+      context.addIssue({ code: 'custom', message: 'Cần cung cấp đồng thời from và to.', path: ['from'] })
+    }
+    if (query.from && query.to && query.from > query.to) {
+      context.addIssue({ code: 'custom', message: 'from phải trước hoặc bằng to.', path: ['from'] })
+    }
+  })

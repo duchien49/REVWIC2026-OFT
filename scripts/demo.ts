@@ -10,9 +10,9 @@ const command = operation.parse(
 )
 const store = new Repository(':memory:')
 try {
-  const { events, overview } = await new Lab(store).execute(command)
+  const { events, overview, run } = await new Lab(store).execute(command)
   process.stdout.write(
-    JSON.stringify({ source: 'synthetic-loopback', stats: overview.stats, events }, null, 2) + '\n',
+    JSON.stringify({ source: 'synthetic-loopback', run, stats: overview.stats, events }, null, 2) + '\n',
   )
 } finally {
   store.close()

@@ -1,4 +1,13 @@
-import type { Alert, History, Operation, Overview, ResponseData } from '../../../backend/src/dto/contracts'
+import type {
+  Alert,
+  Evidence,
+  History,
+  Operation,
+  Overview,
+  ResponseData,
+  RunRecord,
+  RunDetail,
+} from '../../../backend/src/dto/contracts'
 
 async function request<T>(query: string, command?: Operation, signal?: AbortSignal): Promise<T> {
   const timeout = AbortSignal.timeout(15000)
@@ -37,4 +46,10 @@ export const api = {
     request(`/api/alerts?${query}`, undefined, signal),
   history: (query: URLSearchParams, signal?: AbortSignal): Promise<History> =>
     request(`/api/decisions?${query}`, undefined, signal),
+  evidence: (id: number, signal: AbortSignal): Promise<Evidence> =>
+    request(`/api/evidence?alertId=${id}`, undefined, signal),
+  runs: (offset: number, signal: AbortSignal): Promise<{ items: RunRecord[]; total: number }> =>
+    request(`/api/runs?limit=10&offset=${offset}`, undefined, signal),
+  runDetail: (id: string, signal: AbortSignal): Promise<RunDetail> =>
+    request(`/api/runs?runId=${encodeURIComponent(id)}`, undefined, signal),
 }

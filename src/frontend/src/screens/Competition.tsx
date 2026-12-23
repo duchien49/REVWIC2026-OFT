@@ -167,7 +167,7 @@ export function Competition() {
       <main className="shell">
         <section className="brief-cover">
           <div>
-            <div className="eyebrow">REV WIC 2026 &nbsp; / &nbsp; TEAM 04</div>
+            <div className="eyebrow">REV WIC 2026 &nbsp; / &nbsp; OFT TEAM</div>
             <h1>
               CellGuard <em>5G</em>
             </h1>
@@ -189,9 +189,9 @@ export function Competition() {
             <span className="eyebrow">Nhận định nội bộ · 18/12/2026</span>
             <h2>Đúng nhóm đề tài, chưa đủ bằng chứng về 5G.</h2>
             <p>
-              Đề xuất chọn <b>Sản xuất thông minh và khu công nghiệp</b>. Lab đã kiểm tra quyền tại broker và
-              giao nhận bản tin trên localhost. Chưa chứng minh 5G tốt hơn Wi-Fi hoặc nhu cầu thực tế của nhà
-              máy.
+              Đề xuất chọn <b>Sản xuất thông minh và khu công nghiệp</b>. Lab được thiết kế để quan sát quyền
+              tại broker và giao nhận bản tin trên localhost. Chưa chứng minh 5G tốt hơn Wi-Fi hoặc nhu cầu
+              thực tế của nhà máy.
             </p>
           </div>
           <div>

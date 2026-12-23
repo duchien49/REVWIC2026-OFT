@@ -5,6 +5,7 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec(`
     PRAGMA busy_timeout=3000;
     PRAGMA journal_mode=WAL;
+    PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS decisions (
       id INTEGER PRIMARY KEY, value TEXT NOT NULL,
@@ -24,6 +25,29 @@ export function openDatabase(path: string): DatabaseSync {
       id TEXT PRIMARY KEY, startedAt TEXT NOT NULL, completedAt TEXT, status TEXT NOT NULL,
       scenarios TEXT NOT NULL, decisionCount INTEGER DEFAULT 0, failureType TEXT
     );
+    CREATE TABLE IF NOT EXISTS alert_evidence (
+      alertId INTEGER NOT NULL REFERENCES alerts(id),
+      decisionId INTEGER NOT NULL REFERENCES decisions(id),
+      PRIMARY KEY(alertId,decisionId)
+    );
+    CREATE TABLE IF NOT EXISTS run_metrics (
+      runId TEXT PRIMARY KEY REFERENCES runs(id), value TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS run_inputs (
+      runId TEXT PRIMARY KEY REFERENCES runs(id), value TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS run_owners (
+      runId TEXT PRIMARY KEY REFERENCES runs(id), owner TEXT NOT NULL, pid INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS failed_exchanges (
+      runId TEXT PRIMARY KEY REFERENCES runs(id), events TEXT NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS message_identity ON decisions(
+      json_extract(value,'$.runId'), device, json_extract(value,'$.sequence')
+    ) WHERE result='allow' AND json_extract(value,'$.action')='publish';
+    CREATE INDEX IF NOT EXISTS allowed_publishes ON decisions(device,id)
+      WHERE result='allow' AND json_extract(value,'$.action')='publish';
+    CREATE INDEX IF NOT EXISTS run_decisions ON decisions(json_extract(value,'$.runId'),id);
   `)
   return db
 }

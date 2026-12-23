@@ -1,4 +1,6 @@
-# CellGuard 5G · Team 04
+# CellGuard 5G · OFT Team
+
+[Mục lục tài liệu dự án và hồ sơ WIC](docs/README.md)
 
 Demo giám sát quyền MQTT cho xe AGV mô phỏng. Không kết nối 5G Core, SIM, PLC hoặc hệ thống OT thật. Chỉ chạy trên máy tin cậy, một tiến trình Node.js; không có đăng nhập quản trị hay TLS. Không đưa cổng lab lên Internet.
 
@@ -17,12 +19,13 @@ Lần mở đầu tạo 30 AGV và chạy một lượt tổng hợp. SQLite lư
 
 ## Trình diễn
 
-Mở `http://127.0.0.1:3000/rev-wic` để xem bản tổng quan, vai trò 5G, trọng số ba vòng, chín mục WIC-02 và link biểu mẫu BTC. Xem [kịch bản 2 phút 30 giây và API](docs/demo.md).
+Mở `http://127.0.0.1:3000/rev-wic` để xem bản tổng quan, vai trò 5G, trọng số ba vòng, chín mục WIC-02 và link biểu mẫu BTC. Xem [kịch bản 2 phút 30 giây và API](docs/05_Project_Documentation/Demo_Guide.md).
 
 1. Trên **Tổng quan**, chọn AGV-01, chạy gửi hợp lệ. Client quan sát phải nhận được một bản tin. Đổi sang gửi sai topic: kết nối được nhưng publish bị chặn.
 2. Chạy gửi vượt tần suất. Trong **Cảnh báo**, mở bằng chứng, chọn quản lý xe, cách ly và kiểm tra ngay. Khôi phục và kiểm tra lại. Xác nhận cảnh báo là thao tác riêng.
 3. Trong **Thiết bị**, đăng ký `GW-42`, tắt quyền gửi và kiểm tra. Quản trị viên có thể tra trạng thái trước/sau ở **Nhật ký → Quản trị**.
 4. Chạy **Đội xe** 30, 50 hoặc 100 client, xem **Đánh giá** và xuất JSON. Số quyết định bao gồm cả CONNECT, không phải số bản tin. Sơ đồ chỉ minh họa ba xe, không đo vị trí.
+5. So sánh **Gửi vượt tần suất** và **Gửi bù sau gián đoạn** trên hai xe khác nhau. Mở **Cảnh báo → Xem bằng chứng → Phát lại** hoặc **Nhật ký → Lượt chạy** để tải JSON từng lượt. **Đánh giá → Thí nghiệm mạng** chạy đối chứng ngoại tuyến theo seed, không phải đo Wi-Fi/5G thực tế.
 
 ## Cấu trúc
 
@@ -30,7 +33,8 @@ Mở `http://127.0.0.1:3000/rev-wic` để xem bản tổng quan, vai trò 5G, t
 - `src/backend/src/`: `api`, `middleware`, `dto`, `schemas`, `services`, `infra`, `repositories`.
 - `src/frontend/src/`: React, `entities`, `types`, `hooks`, `screens`, `components`, `services`, `styles`.
 - `src/client/simulator.ts`: MQTT.js, thiết bị giả lập. `config/lab.ts`: ngưỡng, kịch bản và quy mô.
-- `CellGuard_Deliverables/`: tài liệu thiết kế gốc; các đề xuất Python/Paho, EMQX không phải cấu hình bản chạy TypeScript này.
+- [`docs/`](docs/README.md): tài liệu dự án, hồ sơ WIC và tài liệu lưu trữ.
+- [`CellGuard_Deliverables/`](CellGuard_Deliverables/README.md): đường dẫn tương thích cho bản Word dự thảo.
 
 ## Kiểm tra
 
@@ -41,6 +45,7 @@ npm test
 npm run build
 npm run test:e2e
 npm run demo wrong_topic
+npm run demo recovery
 npm run demo 100
 ```
 

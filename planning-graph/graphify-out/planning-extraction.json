@@ -1,0 +1,409 @@
+{
+  "nodes": [
+    {
+      "id": "plan",
+      "label": "Project schedule",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "lead",
+      "label": "Project lead",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "backend",
+      "label": "Backend contributor",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "frontend",
+      "label": "Frontend contributor",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "team",
+      "label": "Project team",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "scope",
+      "label": "Scope and ownership review · 19 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "discovery",
+      "label": "User discovery · 20–21 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "qa",
+      "label": "Quality review · 21–23 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "draft",
+      "label": "Proposal draft · 24 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "review",
+      "label": "Rubric review · 25–26 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "handoff",
+      "label": "Demo handoff · 27 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "finalize",
+      "label": "Content and disclosure · 28 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "check",
+      "label": "Submission checks · 29 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "submit",
+      "label": "Submission target · 30 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "buffer",
+      "label": "Deadline buffer · 31 Dec",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    },
+    {
+      "id": "roadmap",
+      "label": "Post submission roadmap",
+      "file_type": "concept",
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md",
+      "source_location": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "plan",
+      "target": "lead",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "backend",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "frontend",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "team",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "scope",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "discovery",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "qa",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "draft",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "review",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "handoff",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "finalize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "check",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "submit",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "buffer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "plan",
+      "target": "roadmap",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "scope",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "discovery",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "draft",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "finalize",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "submit",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "lead",
+      "target": "buffer",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "backend",
+      "target": "qa",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "frontend",
+      "target": "qa",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "backend",
+      "target": "handoff",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "frontend",
+      "target": "handoff",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "team",
+      "target": "review",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "team",
+      "target": "finalize",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "team",
+      "target": "check",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "scope",
+      "target": "discovery",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "discovery",
+      "target": "draft",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "draft",
+      "target": "review",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "review",
+      "target": "finalize",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "handoff",
+      "target": "finalize",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "finalize",
+      "target": "check",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "check",
+      "target": "submit",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    },
+    {
+      "source": "submit",
+      "target": "buffer",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "CellGuard_Deliverables/00_Tong_quan/01_Ke_hoach_va_dau_ra.md"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

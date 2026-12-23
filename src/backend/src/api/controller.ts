@@ -1,6 +1,6 @@
 import { LabError, verifyRequest } from '../middleware/local'
 import { Repository } from '../repositories/repository'
-import { historyQuery, operation, recordQuery } from '../schemas/input'
+import { evidenceQuery, historyQuery, operation, recordQuery, runQuery } from '../schemas/input'
 import { Lab } from '../services/lab'
 import { resolve } from 'node:path'
 
@@ -43,6 +43,24 @@ function read(url: URL): Response {
   const lab = currentLab()
   const { store } = lab
   if (path === '/health') return Response.json(lab.health())
+  if (path === '/api/evidence') {
+    const input = evidenceQuery.safeParse(Object.fromEntries(query))
+    if (!input.success) throw new LabError(400, 'Mã cảnh báo không hợp lệ.')
+    return Response.json(store.evidence(input.data.alertId))
+  }
+  if (path === '/api/runs') {
+    const input = runQuery.safeParse(Object.fromEntries(query))
+    if (!input.success) throw new LabError(400, 'Bộ lọc lượt chạy không hợp lệ.')
+    const { runId, offset, limit } = input.data
+    if (!runId) return Response.json(store.runPage(offset, limit))
+    const detail = store.detail(runId)
+    return Response.json(
+      detail,
+      query.get('view') === 'export'
+        ? { headers: { 'Content-Disposition': `attachment; filename="run-${runId}.json"` } }
+        : undefined,
+    )
+  }
   if (path === '/api/lab') {
     if (query.get('view') === 'export')
       return Response.json(store.export(), {

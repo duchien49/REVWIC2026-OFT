@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, BellRing, ChevronRight, Cpu, Plus } from 'lucide-react'
 import { labConfig } from '../../../../config/lab'
 import { topicFor, type Overview, type History as Log, type Alert } from '../../../backend/src/dto/contracts'
-import { auditLabel, percent, stateLabel } from '../entities/labels'
+import { auditLabel, percent, stateLabel, flowLabel } from '../entities/labels'
+import { RunList } from '../components/Trace'
+import { Experiments } from '../components/Experiments'
 import { Decisions } from '../components/Decisions'
 import { api } from '../services/api'
 import type { Actions } from '../types/ui'
@@ -166,6 +168,11 @@ export function Alerts({ data, busy, execute, open }: Props) {
             <button className="link" onClick={() => open({ kind: 'device', id: a.deviceId })}>
               {a.deviceId} <ArrowRight />
             </button>
+            {a.flow && (
+              <p>
+                <strong>{flowLabel[a.flow]}</strong>
+              </p>
+            )}
             <p>
               Quy tắc <code>{a.ruleId}</code> · {a.observed} bản tin trong {labConfig.windowMs / 1000} giây ·
               ngưỡng {labConfig.threshold}
@@ -175,10 +182,7 @@ export function Alerts({ data, busy, execute, open }: Props) {
             </span>
           </div>
           <div className="tools">
-            <button
-              className="link"
-              onClick={() => open({ kind: 'evidence', alert: a })}
-            >
+            <button className="link" onClick={() => open({ kind: 'evidence', alert: a })}>
               Xem bằng chứng
             </button>
             {a.acknowledged ? (
@@ -216,7 +220,7 @@ export function Alerts({ data, busy, execute, open }: Props) {
 }
 
 export function History({ data, open, initialResult }: Props & { initialResult: string }) {
-  const [audit, setAudit] = useState(false)
+  const [section, setSection] = useState<'history' | 'audit' | 'runs'>('history')
   const [result, setResult] = useState(initialResult)
   const [action, setAction] = useState('all')
   const [search, setSearch] = useState('')
@@ -225,6 +229,7 @@ export function History({ data, open, initialResult }: Props & { initialResult: 
   const [error, setError] = useState(false)
   const newest = data.decisions[0]?.id
   useEffect(() => {
+    if (section !== 'history') return
     const ctrl = new AbortController()
     setPage(undefined)
     setError(false)
@@ -238,19 +243,22 @@ export function History({ data, open, initialResult }: Props & { initialResult: 
         if (!ctrl.signal.aborted) setError(true)
       })
     return () => ctrl.abort()
-  }, [result, action, search, offset, newest])
+  }, [result, action, search, offset, newest, section])
   return (
     <section className="panel">
       <div className="row panel-title">
-        <div className="tabs">
-          <button aria-pressed={!audit} onClick={() => setAudit(false)}>
+        <div className="tabs history-tabs">
+          <button aria-pressed={section === 'history'} onClick={() => setSection('history')}>
             Quyết định
           </button>
-          <button aria-pressed={audit} onClick={() => setAudit(true)}>
+          <button aria-pressed={section === 'runs'} onClick={() => setSection('runs')}>
+            Lượt chạy
+          </button>
+          <button aria-pressed={section === 'audit'} onClick={() => setSection('audit')}>
             Quản trị
           </button>
         </div>
-        {!audit && (
+        {section === 'history' && (
           <div className="tools filters">
             <input
               type="search"
@@ -293,7 +301,9 @@ export function History({ data, open, initialResult }: Props & { initialResult: 
           </div>
         )}
       </div>
-      {audit ? (
+      {section === 'runs' ? (
+        <RunList open={open} newest={newest} />
+      ) : section === 'audit' ? (
         <>
           {data.audit.map((a) => (
             <div key={a.id} className="record">
@@ -339,6 +349,23 @@ export function History({ data, open, initialResult }: Props & { initialResult: 
 }
 
 export function Metrics({ data }: Props) {
+  const [lab, setLab] = useState(false)
+  return (
+    <>
+      <div className="tabs history-tabs" aria-label="Chế độ đánh giá">
+        <button aria-pressed={!lab} onClick={() => setLab(false)}>
+          Nhật ký MQTT
+        </button>
+        <button aria-pressed={lab} onClick={() => setLab(true)}>
+          Thí nghiệm mạng
+        </button>
+      </div>
+      {lab ? <Experiments /> : <Cumulative data={data} />}
+    </>
+  )
+}
+
+function Cumulative({ data }: { data: Overview }) {
   const s = data.stats
   const valid = s.allow + s.deny - s.expectedDeny
   const rows = [
@@ -387,9 +414,10 @@ export function Metrics({ data }: Props) {
           nhật trạng thái hay quyền mới. Không chạy broker thứ hai.
         </p>
         <p className="muted">
-          Các chỉ số gộp mọi quyết định đã lưu trong SQLite, có thể trộn nhiều kịch bản và lượt chạy; đây chưa
-          phải so sánh có kiểm soát theo từng run. Mẫu tổng hợp trên localhost. Nhãn mong đợi lấy từ kịch bản và
-          cấu hình trước khi chạy. Dấu — nghĩa là chưa có mẫu. Không phải phép đo 5G thực.
+          Chỉ tính quyết định đã chốt, kể cả lượt dừng sớm. Lượt lỗi được lưu riêng trong Nhật ký → Lượt chạy.
+          Các chỉ số có thể trộn nhiều kịch bản; đây chưa phải so sánh có kiểm soát theo từng run. Mẫu tổng
+          hợp trên localhost. Nhãn mong đợi lấy từ kịch bản và cấu hình trước khi chạy. Dấu — nghĩa là chưa có
+          mẫu. Không phải phép đo 5G thực.
         </p>
       </div>
     </section>

@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
+import { labConfig } from '../../../../config/lab'
+import { messageCount } from '../../../client/simulator'
 import type { Decision, Device, Operation, ResponseData, Scenario } from '../dto/contracts'
-import { exchange, prepare } from '../infra/broker'
+import { exchange, prepare, type Exchange } from '../infra/broker'
 import { LabError } from '../middleware/local'
 import type { Repository } from '../repositories/repository'
 import { RateMeter } from './policy'
@@ -9,7 +11,10 @@ export class Lab {
   private busy = false
   private meter = new RateMeter()
 
-  constructor(readonly store: Repository) {}
+  constructor(
+    readonly store: Repository,
+    private readonly performExchange: typeof exchange = exchange,
+  ) {}
 
   health() {
     this.store.checkStorage()
@@ -26,7 +31,11 @@ export class Lab {
     this.busy = true
     try {
       const events = await this.perform(command)
-      return { events, overview: this.store.overview() }
+      return {
+        events,
+        overview: this.store.overview(),
+        run: events.length ? this.store.run(events[0].runId) : undefined,
+      }
     } finally {
       this.busy = false
     }
@@ -73,6 +82,7 @@ export class Lab {
 
   private async simulate(inputs: [Device, Scenario][]): Promise<Decision[]> {
     const runId = randomUUID().slice(0, 12)
+    const trials = inputs.map(([device, scenario]) => prepare(device, scenario, runId))
     this.store.beginRun({
       id: runId,
       startedAt: new Date().toISOString(),
@@ -81,25 +91,48 @@ export class Lab {
       scenarios: inputs.map(([, scenario]) => scenario),
       decisionCount: 0,
       failureType: null,
+      snapshot: {
+        source: 'synthetic-loopback',
+        revision: process.env.CELLGUARD_REVISION ?? 'not-supplied',
+        threshold: labConfig.threshold,
+        windowMs: labConfig.windowMs,
+        broker: 'Aedes 2.1.0',
+        mqtt: '5.0 / QoS 1',
+        devices: trials.map((t) => ({
+          deviceId: t.job.id,
+          scenario: t.job.scenario,
+          policy: t.device,
+          expectedConnect: t.connectLabel,
+          expectedTopic: t.topicLabel,
+          plannedMessages: t.connectLabel === 'allow' ? messageCount(t.job.scenario) : 0,
+        })),
+      },
     })
+    let rejected: Exchange | undefined
     try {
-      const trials = inputs.map(([device, scenario]) => prepare(device, scenario, runId))
       const meter = this.meter.fork()
-      const decisions = await exchange(trials, meter)
+      const { events: decisions, metrics } = await this.performExchange(trials, meter)
+      if (metrics.verificationErrors) {
+        rejected = { events: decisions, metrics }
+        throw new LabError(
+          503,
+          `Lượt ${runId} không khớp chính sách, ACK hoặc giao nhận. Kiểm tra nhật ký lượt chạy.`,
+        )
+      }
       const events = this.store.save(
         decisions,
         inputs.map(([device]) => device),
+        metrics,
+        meter,
       )
-      this.store.finishRun(runId, new Date().toISOString(), 'completed', events.length, null)
       this.meter = meter
       return events
     } catch (error) {
-      this.store.finishRun(
+      this.store.failRun(
         runId,
-        new Date().toISOString(),
-        'failed',
-        null,
-        error instanceof Error ? error.name : 'UnknownError',
+        rejected ? 'VerificationMismatch' : error instanceof Error ? error.name : 'UnknownError',
+        rejected?.metrics,
+        rejected?.events,
       )
       throw error
     }

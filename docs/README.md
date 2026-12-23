@@ -16,5 +16,5 @@ The [WIC Word draft](../CellGuard_Deliverables/07_Ho_so_du_thi/WIC-02-OFT-Team-D
 
 See the [migration map](Documentation_Migration.md) for previous paths.
 
-The [organization report](Documentation_Organization_Report.md) records the changes and remaining review items.
+The [organization report](Documentation_Organization_Report.md) records the merge changes and remaining review items. The [external link inventory](External_Link_Review.md) lists URLs for verification.
 

@@ -1,6 +1,6 @@
 # Documentation migration map
 
-Paths are relative to the repository root. Existing content is preserved. Former role notes and superseded drafts are retained as historical records. The WIC Word draft and reference template retain their existing paths for compatibility.
+This is a historical map of the PR #4 migration. The current entry point is the [documentation index](README.md). Paths in the table are relative to the repository root. Existing content is preserved. Former role notes and superseded drafts are retained as historical records. The WIC Word draft and reference template retain their existing paths for compatibility.
 
 | Original path | New path |
 | --- | --- |

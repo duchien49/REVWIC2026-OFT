@@ -1,4 +1,6 @@
-# CellGuard5G – Bảo mật thông tin giữa các thiết bị trong quy trình sản xuất ở khu công nghiệp
+# CellGuard 5G – Bảo mật thông tin giữa các thiết bị trong quy trình sản xuất ở khu công nghiệp
+
+**Tên định danh:** CellGuard5G
 
 **Đội:** OFT Team
 
@@ -8,7 +10,7 @@
 
 **Từ khóa:** an ninh mạng công nghiệp; kỹ thuật dữ liệu; 5G riêng; IIoT; MQTT.
 
-**Nhóm chủ đề:** Cần đối chiếu tên mục chính thức trên portal.
+**Nhóm chủ đề:** [PENDING CONFIRMATION]
 
 **Giá trị đề xuất:** CellGuard giúp người vận hành lab xem lý do của quyết định MQTT và truy xuất các bản tin liên quan trong một kịch bản AGV mô phỏng.
 

@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "mem0": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "a501a333eb45a6a3ad025743e40442aad7b9db90877c9fc8f3bac82c158b402a",
+      "skillPath": "skills/mem0/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    },
+    "mem0-cli": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "4982cb4b6fd45c0709a3273d9be00d3959da8cd62246fc79e072ef51e294a325",
+      "skillPath": "skills/mem0-cli/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    },
+    "mem0-integrate": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "ef4bc465ee6665155a2872d077296cea11f59bf554cefd890d743d52caf3010a",
+      "skillPath": "skills/mem0-integrate/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    },
+    "mem0-oss-to-platform": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "ddb0899c28ecb80c578b13db3866a8851496e273fde6dc8dfd4ac00b87d8b467",
+      "skillPath": "skills/mem0-oss-to-platform/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    },
+    "mem0-test-integration": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "342ee28ab8249af871f6ed0e6e09f1d046a36ed8a23419da7af98632e5a9ab36",
+      "skillPath": "skills/mem0-test-integration/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    },
+    "mem0-vercel-ai-sdk": {
+      "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+      "computedHash": "8b35a1c849b9fd9a381e2112e2b0c804bbcc2f4e575805459422733fecdd2b79",
+      "skillPath": "skills/mem0-vercel-ai-sdk/SKILL.md",
+      "source": "mem0ai/mem0",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

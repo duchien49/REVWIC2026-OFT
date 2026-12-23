@@ -1,6 +1,6 @@
 # Kiến trúc hiện hành — CellGuard demo trong repository
 
-**Rà soát:** 19/12/2026 · **Trạng thái:** mô tả code nhìn thấy trong repo, chưa phải chứng nhận kiểm thử.
+**Rà soát:** 23/12/2026 · **Trạng thái:** mô tả code nhìn thấy trong repo, chưa phải chứng nhận kiểm thử.
 
 ## 1. Phạm vi thực thi
 
@@ -44,8 +44,10 @@ sequenceDiagram
     Lab->>SQLite: mở run record (running)
     Lab->>Aedes: tạo broker/listener loopback theo lượt
     Mqtt->>Aedes: CONNECT
-    Aedes->>Policy: authenticate identity/credential
-    Policy-->>Aedes: allow/deny
+    Aedes->>Policy: preConnect: MQTT 5, clean session, no Will
+    Policy-->>Aedes: đạt điều kiện / đánh dấu protocol violation
+    Aedes->>Policy: authenticate: username, Client ID, credential, registry/status
+    Policy-->>Aedes: CONNECT allow/deny + reason + CONNACK
     Mqtt->>Aedes: PUBLISH / SUBSCRIBE
     Aedes->>Policy: authorize theo status/topic/action
     Policy-->>Aedes: allow/deny + reason
@@ -56,7 +58,7 @@ sequenceDiagram
     UI-->>Operator: record, trạng thái, evidence
 ```
 
-`broker.ts` hiện sử dụng Aedes `preConnect`, `authenticate`, `authorizePublish`, `authorizeSubscribe`, `authorizeForward`; subscriber quan sát chỉ được forward topic `plant/`. Allowed publish tính rate và lưu `windowStartAt`; alert được tạo khi observed > threshold; ngưỡng không tự chặn client. `staticAcl` là shadow calculation trên cùng request, không phải broker thứ hai.
+`broker.ts` hiện sử dụng Aedes `preConnect`, `authenticate`, `authorizePublish`, `authorizeSubscribe`, `authorizeForward`; subscriber quan sát chỉ được forward topic `plant/`. CONNECT được quyết định tự động, không có người duyệt thủ công. Giao diện hiển thị reason cụ thể cho các từ chối thuộc trial; ma trận và giới hạn xem tại [Kiểm duyệt CONNECT](../06_Kiem_chung/03_MQTT_CONNECT_Authorization_Review.md). Allowed publish tính rate và lưu `windowStartAt`; alert được tạo khi observed > threshold; ngưỡng không tự chặn client. `staticAcl` là shadow calculation trên cùng request, không phải broker thứ hai.
 
 ## 4. API routes và data model
 

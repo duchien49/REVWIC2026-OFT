@@ -10,7 +10,11 @@ type Observation = Pick<Decision, 'action' | 'result' | 'expected' | 'ack' | 'de
 
 export function verified({ action, result, expected, ack, delivered }: Observation): boolean {
   if (!ack || ack.type !== ackType[action] || expected !== result) return false
-  return ack.code < 128 === (result === 'allow') && delivered === (action === 'publish' && result === 'allow')
+  const accepted =
+    ack.type === 'connack' && ack.protocolVersion !== undefined && ack.protocolVersion < 5
+      ? ack.code === 0
+      : ack.code < 128
+  return accepted === (result === 'allow') && delivered === (action === 'publish' && result === 'allow')
 }
 
 export class DeliveryLedger {

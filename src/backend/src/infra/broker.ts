@@ -56,11 +56,15 @@ export function prepare(device: Device, scenario: Scenario, runId: string): Tria
   const credential = key()
   const unknown = scenario === 'unknown'
   const invalid = scenario === 'invalid'
+  const identityMismatch = scenario === 'identity_mismatch'
+  const protocolRejected = scenario === 'protocol_rejected'
   const topic = scenario === 'wrong_topic' ? `plant/zone-x/${device.id}/telemetry` : topicFor(device)
   return {
     job: {
       id: unknown ? 'UNREGISTERED' : device.id,
       password: invalid ? key() : credential,
+      ...(identityMismatch ? { username: `${device.id}-other` } : {}),
+      ...(protocolRejected ? { protocolVersion: 4 as const } : {}),
       scenario,
       topic,
       runId,
@@ -68,7 +72,10 @@ export function prepare(device: Device, scenario: Scenario, runId: string): Tria
     device: unknown ? undefined : device,
     credential,
     decisions: [],
-    connectLabel: unknown || invalid || device.status !== 'active' ? 'deny' : 'allow',
+    connectLabel:
+      unknown || invalid || identityMismatch || protocolRejected || device.status !== 'active'
+        ? 'deny'
+        : 'allow',
     topicLabel:
       device.status === 'active' && device.publish && ['normal', 'burst', 'recovery'].includes(scenario)
         ? 'allow'
@@ -87,9 +94,10 @@ function decide(
   action: Action,
   topic = '',
   data?: Telemetry,
+  reasonOverride?: Decision['reason'],
 ): boolean {
   const start = performance.now()
-  const reason = evaluate(t.device, valid, action, topic)
+  const reason = reasonOverride ?? evaluate(t.device, valid, action, topic)
   const allowed = reason === 'authenticated' || reason === 'topic_allowed'
   const latencyMs = performance.now() - start
   const aclStart = performance.now()
@@ -137,18 +145,30 @@ function decide(
 
 function enforcement(trials: Trial[], meter: RateMeter, observerKey: string): AedesOptions {
   const byId = new Map(trials.map((t) => [t.job.id, t]))
+  const protocolRejected = new WeakSet<object>()
   return {
     connectTimeout: 3000,
     maximumPacketSize: 2048,
     maxSubscriptions: 1,
-    preConnect(_client, packet, done) {
-      done(null, packet.protocolVersion === 5 && !!packet.clean && !packet.will)
+    preConnect(client, packet, done) {
+      const allowed = packet.protocolVersion === 5 && !!packet.clean && !packet.will
+      if (!allowed) protocolRejected.add(client)
+      // Aedes closes without a CONNACK when preConnect returns false. Defer a
+      // known trial's denial to authenticate so the decision can be correlated
+      // with the broker's MQTT rejection response.
+      done(null, true)
     },
     authenticate(client, username, password, done) {
-      if (client.id !== username) return done(null, false)
-      if (client.id === observerId) return done(null, matches(password, observerKey))
+      if (client.id === observerId)
+        return done(null, client.id === username && matches(password, observerKey))
       const t = byId.get(client.id)
-      if (!t || !matches(password, t.job.password)) return done(null, false)
+      if (!t) return done(null, false)
+      if (protocolRejected.has(client)) {
+        return done(null, decide(t, meter, false, 'connect', '', undefined, 'protocol_rejected'))
+      }
+      if (client.id !== username) {
+        return done(null, decide(t, meter, false, 'connect', '', undefined, 'identity_mismatch'))
+      }
       done(null, decide(t, meter, matches(password, t.credential), 'connect'))
     },
     authorizePublish(client, packet, done) {

@@ -29,7 +29,11 @@ export function VerdictTrace({ event: d }: { event: Decision }) {
         </div>
         <div>
           <small>Phản hồi MQTT</small>
-          <strong>{d.ack ? `${d.ack.type.toUpperCase()} · ${d.ack.code}` : 'Thiếu ACK'}</strong>
+          <strong>
+            {d.ack
+              ? `${d.ack.type.toUpperCase()} · ${d.ack.protocolVersion && d.ack.protocolVersion < 5 ? 'mã trả về' : 'reason code'} ${d.ack.code}`
+              : 'Thiếu ACK'}
+          </strong>
         </div>
         <div>
           <small>Client quan sát</small>

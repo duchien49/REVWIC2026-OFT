@@ -92,6 +92,10 @@ export function Simulator({ devices, selected, select, busy, open, execute }: Si
           </label>
         </>
       )}
+      <p className="muted">
+        Kết nối không cần người duyệt từng lần: broker tự kiểm tra CONNECT, sau đó xét riêng quyền PUBLISH
+        hoặc SUBSCRIBE. Kết quả và lý do được ghi trong chi tiết lượt chạy.
+      </p>
       <button className="primary" disabled={busy} onClick={run}>
         <Play size={16} fill="currentColor" />
         {busy ? 'Đang chạy…' : fleet ? 'Chạy đội xe' : 'Chạy kịch bản'}

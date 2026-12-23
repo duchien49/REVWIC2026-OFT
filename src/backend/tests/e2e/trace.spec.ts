@@ -96,6 +96,6 @@ test('Failed exchange shows a separate diagnostic trace without claiming a commi
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('Chẩn đoán riêng')
   await expect(dialog).toContainText('Có sai lệch')
-  await expect(dialog).toContainText('PUBACK · 0')
+  await expect(dialog).toContainText('PUBACK · reason code 0')
   await expect(dialog).not.toContainText('#0')
 })

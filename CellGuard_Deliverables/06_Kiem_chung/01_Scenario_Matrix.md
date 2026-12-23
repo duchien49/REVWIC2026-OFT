@@ -1,6 +1,6 @@
 # Scenario Matrix — CellGuard lab evaluation
 
-**Trạng thái:** test design; chưa có kết quả test trong workspace. Expected result/labels phải được freeze trước khi chạy.
+**Trạng thái:** expected labels được khóa trước khi chạy. Ngày 23/12/2026, 10 targeted MQTT integration tests pass; full `npm test` có 34/40 pass và 6 case trong `evidence.test.ts` timeout ở observer khi dùng fixture mock `net.createConnection` trên Node 26.14. E2E bằng Edge in ra 16/16 `ok`, nhưng runner chưa kết thúc cleanly nên chưa ghi là suite pass.
 
 ## 1. Functional/security scenarios
 
@@ -18,6 +18,10 @@
 | S9 Malformed request | Missing topic/unsupported action | Invalid input | API 400/no allow; broker fails closed | Request/response, log |
 | S10 Normal edge burst | Burst hợp lệ gần threshold | Normal | Không false alert theo label | Counts/window, alert list |
 | S11 Audit integrity | Admin cập nhật role/topic | Admin event | actor/before/after/time lưu đủ | Audit row |
+| S12 CONNECT username mismatch | username khác Client ID của trial | Violation | CONNECT deny, reason `identity_mismatch` | Decision + CONNACK |
+| S13 CONNECT protocol mismatch | Client dùng MQTT 3.1.1 trong lab chỉ nhận MQTT 5 | Violation | `preConnect` deny, reason `protocol_rejected` | Decision + CONNACK |
+
+Hai scenario S12–S13 được tích hợp vào menu demo và MQTT integration tests. Ma trận thực thi chi tiết, ranh giới kiểm thử và cách đọc reason ở [MQTT CONNECT Authorization Review](03_MQTT_CONNECT_Authorization_Review.md). Các scenario API outage, existing subscription revoke và kiểm thử broker production vẫn là kế hoạch, không suy diễn là đã chạy.
 
 S7–S8 phải kiểm tra trên broker version thực tế. EMQX authorization chain có cấu hình no-match/backend failure; cập nhật policy có thể không thu hồi subscription/session đã có [R18].
 

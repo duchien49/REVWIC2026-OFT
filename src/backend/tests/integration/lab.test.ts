@@ -23,6 +23,8 @@ test('MQTT over loopback: observer receives only the authorized publish', async 
     ['subscribe', 'topic_not_allowed', false],
     ['unknown', 'unknown_device', false],
     ['invalid', 'bad_credential', false],
+    ['identity_mismatch', 'identity_mismatch', false],
+    ['protocol_rejected', 'protocol_rejected', false],
   ] as const) {
     const last = await run(scenario)
     assert.equal(last.reason, reason)
@@ -30,7 +32,7 @@ test('MQTT over loopback: observer receives only the authorized publish', async 
     assert.equal(last.delivered, delivered)
     assert.equal(store.overview().decisions[0].id, last.id)
   }
-  assert.equal(store.overview().stats.blocked, 4)
+  assert.equal(store.overview().stats.blocked, 6)
   assert.doesNotMatch(JSON.stringify(store.export()), /password|secret|credentialValue/i)
 })
 

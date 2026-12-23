@@ -59,9 +59,9 @@ Policy correctness, precision/recall/FPR trên labeled scenarios, latency, resou
 **Dữ liệu và AI được quản lý ra sao?**  
 Nêu synthetic/public source, consent, anonymization, AI use log, third-party/license attribution; không đưa secrets vào demo [R01].
 
-## Presenter assignment
+## Phân vai trình bày đề xuất
 
-- Hiền Đức: vấn đề, 5G rationale, scope/risks, rubric.
-- Nguyễn Trọng: broker/API/data flow và failure semantics.
-- Quốc Vinh: simulator/dashboard/scenario/metrics.
+- Lê Hiền Đức: vấn đề, lý do xem xét 5G, phạm vi và hồ sơ.
+- Nguyễn Đình Minh Trọng: giới thiệu phần triển khai và luồng dữ liệu.
+- Xác nhận phân vai trước buổi trình bày [PENDING CONFIRMATION].
 - Một người trả lời cuối cho mỗi câu hỏi; các thành viên khác bổ sung theo phần sở hữu.

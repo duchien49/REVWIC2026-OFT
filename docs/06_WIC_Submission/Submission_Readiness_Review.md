@@ -1,27 +1,27 @@
-# Rà soát mức độ sẵn sàng dự thi CellGuard
+# Rà soát mức độ sẵn sàng dự thi CellGuard 5G
 
-Phạm vi rà soát gồm nội dung hồ sơ, cách trình bày và tính nhất quán của thông tin hiển thị. Đây là rà soát tài liệu và nội dung nguồn giao diện. Chưa chạy ứng dụng, chưa kiểm chứng kết quả thực nghiệm hoặc kiểm tra hồ sơ đã gửi trên portal.
+Đây là rà soát tài liệu và bản Word hiện có. Chưa xác nhận việc nộp trên portal, số trang sau khi kết xuất hoặc kết quả thực nghiệm.
 
-## Ưu tiên trước khi nộp
+## Hồ sơ hiện hành
 
-| Mức | Phát hiện | Việc cần làm |
+- [Trạng thái hồ sơ](Submission_Status.md) ghi nhận thông tin đội và các điểm chưa xác nhận.
+- [Bản thuyết minh](Proposal.md) và [checklist](Submission_Checklist.md) dùng cho bước chốt hồ sơ.
+- [Sổ bằng chứng](../02_Research/Evidence_Register.md) phân biệt nguồn công khai với nhu cầu người dùng chưa được xác minh.
+- [Thông tin đội](../07_Team_Administration/Team_Information.md) ghi đóng góp do hai thành viên cung cấp.
+- [Khai báo AI và dữ liệu](Responsible_AI_and_Data.md) còn thông tin cần thành viên xác nhận.
+
+## Việc ưu tiên
+
+| Mức | Tình trạng | Việc cần làm |
 | --- | --- | --- |
-| Cao | `03_So_khao/00_Submission_Status_17-12.md` còn ghi chưa có runtime, source và thông tin trường, trong khi `07_Ho_so_du_thi/02_Submission_Checklist.md` đã ghi UTH và repo có prototype. | Chốt một bản trạng thái hiện hành, đánh dấu mục đã có và mục cần xác nhận. Giữ tài liệu cũ làm lịch sử nếu cần. |
-| Cao | Chưa thấy bản WIC-02 đã dàn trang theo mẫu nộp trong thư mục hồ sơ được rà soát. Bản thuyết minh hiện là Markdown. | Chuyển sang Word/PDF theo mẫu BTC, tối đa 5 trang kể cả bìa. Kiểm tra đủ trường, thành viên, nhóm chủ đề, 5 từ khóa và một câu giá trị đề xuất. |
-| Cao | `04_Nghien_cuu/01_Evidence_Register.md` ghi chưa có bằng chứng phỏng vấn; nguồn công khai chỉ cho thấy bối cảnh. | Nếu có trao đổi thực tế, bổ sung ghi chú ẩn danh và đồng thuận. Nếu chưa có, giữ người dùng và nhu cầu ở mức giả thuyết. Phỏng vấn không bắt buộc. |
-| Cao | `src/frontend/src/entities/competition.ts` dùng câu “Đã chạy kiểm soát MQTT”, trong khi bản thuyết minh nói chưa có execution record xác nhận cho commit nộp. | Sửa câu thành mô tả phạm vi prototype, hoặc gắn kết quả đã xác nhận và phiên bản tương ứng. Không suy từ mã nguồn sang kết quả chạy. |
-| Cao | `03_So_khao/01_Rubric_traceability.md` và bản thuyết minh ghi vai trò 5G còn là giả thuyết. | Làm nổi bật điều kiện chọn 5G, phương án thay thế, chi phí và phép đo dự kiến. Không dùng số liệu localhost làm số liệu mạng vô tuyến. |
-| Vừa | Mục tác động xã hội, hòa nhập và bền vững chủ yếu là dự kiến. | Nêu người hưởng lợi, cách đo thời gian xử lý, khả năng dùng bằng bàn phím và chi phí vận hành. Ghi rõ đâu là mục tiêu chưa đo. |
-| Vừa | `02_Responsible_AI_IP_Data.md` còn các dòng cần thành viên xác nhận công cụ, ngày và phần việc. | Bổ sung khai báo AI, đóng góp thực tế, nguồn hình ảnh và giấy phép. Đối chiếu với công việc từng người trước khi ký. |
-| Vừa | [Demo Guide](../05_Project_Documentation/Demo_Guide.md) đã có nhưng chưa thấy video trình diễn hoặc biên bản diễn tập trong danh mục đã rà soát. | Nếu nộp video 2–3 phút, ghi hình sau khi diễn tập, chuẩn bị bản dự phòng và phân vai trả lời. Demo là tùy chọn ở sơ loại. |
+| Cao | Có bản Word dự thảo, còn trường nhóm chủ đề và ghi chú chờ xác nhận. | Đối chiếu [bản Word](../../CellGuard_Deliverables/07_Ho_so_du_thi/WIC-02-OFT-Team-DRAFT.docx) với bản Markdown, hoàn thiện các trường và kiểm tra giới hạn 5 trang. |
+| Cao | Nhóm chưa phỏng vấn hoặc khảo sát doanh nghiệp. | Giữ nhu cầu người dùng ở mức giả thuyết. Nguồn công khai cung cấp bối cảnh. |
+| Cao | Vai trò 5G, chi phí và tác động còn là giả thuyết hoặc kế hoạch đo. | Nêu điều kiện so sánh và giới hạn. Lab localhost chưa đo hiệu năng vô tuyến 5G. |
+| Vừa | Đóng góp và công cụ AI đã được nhóm mô tả, cách kiểm tra chưa xác nhận. | Hai thành viên xác nhận phần việc, công cụ, nguồn bên thứ ba và cách kiểm tra trước khi ký. |
+| Vừa | Có [kịch bản trình bày](Pitch_Script.md), chưa xác minh video hoặc buổi diễn tập. | Nếu nộp video, diễn tập và kiểm tra quyền truy cập. Demo/PoC là tùy chọn ở sơ loại. |
 
-## Trình tự đề xuất
+Bản Word sử dụng tên định danh CellGuard5G và hệ trích dẫn riêng cho các nguồn được chọn. Khi đồng bộ, đối chiếu từng nguồn với bản Markdown và xác nhận các ghi chú còn mở. Bản Word chưa được chỉnh sửa trong lượt rà soát này.
 
-1. Nhóm trưởng đối chiếu thông tin đội và biểu mẫu trên portal, chốt người chịu trách nhiệm nộp.
-2. Cả đội chốt nội dung, rà nguồn trích dẫn và phân biệt kết quả đã xác nhận với dự kiến.
-3. Dàn trang WIC-02, xác nhận khai báo AI và quyền sử dụng tài liệu.
-4. Diễn tập phần trình bày, lưu bản nộp cuối và biên nhận.
+## Đối chiếu
 
-## Đối chiếu thể lệ
-
-Trang [REV WIC](https://revwic.vn/) công bố nhận hồ sơ sơ loại đến 31/12/2026, đội 2–5 sinh viên, thuyết minh Word/PDF tối đa 5 trang. Demo/PoC không bắt buộc ở sơ loại. Cần kiểm tra các trường và yêu cầu thực tế trên portal khi nộp. Trang thể lệ công khai đã được đối chiếu, biểu mẫu đăng nhập chưa được xác minh.
+Trang [REV WIC](https://revwic.vn/) và biểu mẫu chính thức là nguồn để đối chiếu yêu cầu. Các trường trên portal cần được người nộp xác nhận. Theo dõi công việc qua [checklist](Submission_Checklist.md).

@@ -1,42 +1,37 @@
-# Checklist hồ sơ REV WIC-2026
+# Checklist hồ sơ REV WIC 2026
 
-**Đội:** OFT Team · **Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH) · **Đề tài:** CellGuard5G – Bảo mật thông tin giữa các thiết bị trong quy trình sản xuất ở khu công nghiệp.
-**Nguồn đối chiếu:** trang REV WIC chính thức, rà soát 19/12/2026 [R01](../02_Research/Reference_Register.md#r01). Kiểm tra lại ngay trước khi nộp vì portal/thể lệ có thể được cập nhật.
+**Đội:** OFT Team
 
-## A. Thành phần hồ sơ
+**Trường:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH)
 
-- [ ] Đăng ký đội trên portal chính thức.
-- [x] Danh sách theo xác nhận của nhóm gồm Lê Hiền Đức và Nguyễn Đình Minh Trọng.
-- [x] Tên đội OFT Team và cơ sở đào tạo UTH theo thông tin nhóm cung cấp.
-- [x] Bản thuyết minh có tên đội, trường, thành viên, lĩnh vực, từ khóa và giá trị đề xuất.
-- [ ] Kiểm tra tên trường, lĩnh vực và thông tin liên hệ trong bản ghi đăng ký trên portal.
-- [ ] Bản thuyết minh không quá 5 trang, có vấn đề/người dùng, khoảng trống, giải pháp/kiến trúc, vai trò 5G và cân nhắc phương án khác, tác động/khả thi, kế hoạch 30–90 ngày.
-- [ ] Nêu dữ liệu public/synthetic/sample nếu dùng; có consent nếu có phỏng vấn/ảnh/ghi âm.
-- [ ] Demo/PoC không bắt buộc ở vòng sơ loại; nếu nộp bổ sung, kiểm tra chất lượng, quyền sử dụng và an toàn trước khi tải lên.
-- [ ] Đội và trách nhiệm; đạo đức/quyền; nguồn dữ liệu/mã/ảnh; AI assistance được khai báo chính xác.
-- [ ] Chuyển nội dung Markdown sang đúng biểu mẫu/định dạng portal nếu hệ thống yêu cầu định dạng khác; kiểm tra giới hạn 5 trang sau khi dàn trang.
+**Đề tài:** CellGuard 5G
 
-## B. Xác minh claim
+**Mã tên hiện có:** CellGuard5G
 
-- [ ] Mỗi claim thị trường Việt Nam có citation và loại nguồn.
-- [ ] Số liệu Toshiba được ghi “theo công bố của Viettel High Tech”; không gọi là kiểm định độc lập [R12].
-- [ ] Pegatron được diễn đạt là sự kiện thử nghiệm được tường thuật, không suy rộng adoption [R42].
-- [ ] Counterevidence về tích hợp/adoption được nêu và phân loại báo chí/ý kiến chuyên gia [R47].
-- [ ] Không khẳng định phỏng vấn nếu không có notes/consent thật.
-- [ ] Không khẳng định demo đã chạy/pass nếu thiếu run logs hoặc test output.
-- [ ] Phân biệt rule-based alert với AI/ML và alert với attack finding.
-- [ ] Nêu prototype hiện tại không kết nối 5G Core/radio/PLC/production.
+**Phụ đề:** Bảo mật thông tin giữa các thiết bị trong quy trình sản xuất ở khu công nghiệp
 
-## C. Team sign-off
+## 1. Đã có trong hồ sơ
 
-| Người | Role | Xác nhận thông tin/đóng góp đúng | Ngày |
-|---|---|---|---|
-| Lê Hiền Đức | Lập kế hoạch, theo dõi tiến độ, tài liệu, tổ chức dự án | [ ] | |
-| Nguyễn Đình Minh Trọng | Lập trình mô phỏng, giao diện và backend | [ ] | |
+- [x] Nhóm xác nhận hai thành viên Lê Hiền Đức và Nguyễn Đình Minh Trọng.
+- [x] Có [bản thuyết minh Markdown](Proposal.md), năm từ khóa và câu giá trị đề xuất.
+- [x] Có [bản Word dự thảo](../../CellGuard_Deliverables/07_Ho_so_du_thi/WIC-02-OFT-Team-DRAFT.docx) và [mẫu WIC-02](../WIC-02-reference.docx).
+- [x] Nhóm xác nhận chưa phỏng vấn hoặc khảo sát doanh nghiệp. Nhu cầu, chi phí và tác động được trình bày ở mức giả thuyết.
 
-## D. Nộp và lưu
+## 2. Chờ nhóm xác nhận
 
-- [ ] Một người chịu trách nhiệm submit, người thứ hai đối chiếu file trên portal trước khi nhấn gửi.
-- [ ] Lưu bản nội dung cuối, file upload, ngày/giờ, confirmation ID/receipt theo kho riêng an toàn.
-- [ ] Không đưa thông tin đăng nhập portal, CCCD, số điện thoại, chữ ký hay personal data lên GitHub.
-- [ ] Hạn chính thức hiển thị trên trang BTC ngày 19/12 là 31/12/2026; mục tiêu nội bộ nên nộp trước ngày cuối [R01].
+- [ ] Xác nhận đóng góp, công cụ AI, cách kiểm tra và quyền sử dụng tài sản bên thứ ba theo [khai báo](Responsible_AI_and_Data.md).
+- [ ] Hai thành viên xác nhận nội dung cuối và người đại diện ký.
+- [ ] Xác nhận quyền chia sẻ minh chứng và liên kết nếu đưa vào hồ sơ.
+
+## 3. Chờ đối chiếu trên portal
+
+- [ ] Xác nhận tên nhóm chủ đề chính thức [PENDING CONFIRMATION].
+- [ ] Đối chiếu tên đội, trường, thành viên, thông tin liên hệ và điều kiện đăng ký với bản ghi trên portal.
+- [ ] Kiểm tra yêu cầu biểu mẫu và định dạng nộp đang có hiệu lực tại [REV WIC](https://revwic.vn/).
+
+## 4. Chờ định dạng và nộp
+
+- [ ] Đồng bộ bản Word với bản Markdown, xử lý các ghi chú chờ xác nhận và đối chiếu trích dẫn.
+- [ ] Kiểm tra bố cục và giới hạn 5 trang sau khi kết xuất, kể cả bìa.
+- [ ] Hoàn tất chữ ký và khai báo theo yêu cầu thực tế của portal.
+- [ ] Nộp hồ sơ, lưu bản đã gửi, thời gian và biên nhận. Trạng thái nộp [PENDING CONFIRMATION].

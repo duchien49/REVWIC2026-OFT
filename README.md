@@ -1,6 +1,8 @@
 # CellGuard 5G · OFT Team
 
-[Mục lục tài liệu dự án và hồ sơ WIC](docs/README.md)
+Bảo mật thông tin giữa các thiết bị trong quy trình sản xuất ở khu công nghiệp.
+
+[Mục lục tài liệu dự án và hồ sơ WIC](docs/README.md) · [Thông tin đội](docs/07_Team_Administration/Team_Information.md)
 
 Demo giám sát quyền MQTT cho xe AGV mô phỏng. Không kết nối 5G Core, SIM, PLC hoặc hệ thống OT thật. Chỉ chạy trên máy tin cậy, một tiến trình Node.js; không có đăng nhập quản trị hay TLS. Không đưa cổng lab lên Internet.
 

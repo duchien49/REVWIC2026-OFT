@@ -8,9 +8,9 @@
 |---|---|---|---|
 | 1 | REV WIC [R01] | Hiền Đức | Rubric, trang, deadline, data/ethics, demo |
 | 2 | NIST SP 800-207 [R02] | Hiền Đức | PE/PA/PEP, trust boundary, policy flow |
-| 3 | NISTIR 8259A/series [R03–R04] | Hiền Đức, Nguyễn Trọng | Identity, access, protection, state awareness |
+| 3 | NISTIR 8259A/series [R03–R04] | Lê Hiền Đức, Nguyễn Đình Minh Trọng | Identity, access, protection, state awareness |
 | 4 | 3GPP, GSMA, ITU [R05, R07–R08] | Hiền Đức | 5G security layer và giới hạn CellGuard |
-| 5 | MQTT, EMQX, Mosquitto [R14, R16–R20] | Nguyễn Trọng | Connect vs publish/subscribe auth, topics, broker feature limits |
+| 5 | MQTT, EMQX, Mosquitto [R14, R16–R20] | Nguyễn Đình Minh Trọng | Connect vs publish/subscribe auth, topics, broker feature limits |
 | 6 | Bối cảnh Việt Nam/bài liên quan [R12–R13] | Hiền Đức | Vendor self-report; claim chưa xác nhận |
 | 7 | MITRE ICS/NIST OT [R06, R09] | Hiền Đức | Threat scenarios có giới hạn an toàn |
 | 8 | Pegatron/Toshiba/VietnamNet + ITU/5G-ACIA + 2 survey học thuật [R12, R42–R47] | Hiền Đức | Bối cảnh Việt Nam, counterevidence, phân loại nguồn và giới hạn claim |
@@ -19,8 +19,8 @@ Artifact: literature matrix gồm claim, source, loại nguồn, evidence, limit
 
 ## Giai đoạn 2 — Prototype hẹp (code hiện đã có trong repo; còn review/verify)
 
-- Nguyễn Trọng: Node/TypeScript/Next API, Aedes hooks, MQTT.js, Zod, SQLite; đọc [M3 stack guide](../99_Archive/Former_Role_Notes/Backend_Data/Stack_Notes.md) và R48–R51.
-- Quốc Vinh: Next.js/React, dashboard data flow, simulator/ground truth, Playwright; đọc [M4 stack guide](../99_Archive/Former_Role_Notes/Frontend_QA/Stack_Notes.md), R48–R52.
+- Nguyễn Đình Minh Trọng: Node/TypeScript/Next API, Aedes hooks, MQTT.js, Zod, SQLite; đọc [M3 stack guide](../99_Archive/Former_Role_Notes/Backend_Data/Stack_Notes.md) và R48–R51.
+- Tài liệu tham khảo về giao diện và mô phỏng nằm trong [ghi chú vai trò cũ](../99_Archive/Former_Role_Notes/Frontend_QA/Stack_Notes.md), R48–R52.
 - Hiền Đức: Mermaid, GitHub workflow, Zotero/citation audit; đọc R30–R33.
 - Docker Compose không cần cho demo hiện tại; chỉ thêm nếu kiến trúc service sau này yêu cầu [R28].
 - Open5GS/UERANSIM, Prometheus, Wireshark là nâng cao; không để chúng chặn hồ sơ/MVP.

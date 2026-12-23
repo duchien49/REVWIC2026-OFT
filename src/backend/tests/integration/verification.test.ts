@@ -30,10 +30,26 @@ test('A negative PUBACK ends a planned burst without claiming eight attempts', a
 
 test('Positive and negative ACKs are attached to each decision; static ACL rejects wrong topics', async (t) => {
   const lab = labFor(t)
-  for (const scenario of ['normal', 'wrong_topic', 'invalid', 'subscribe', 'unknown'] as const) {
+  for (const scenario of [
+    'normal',
+    'wrong_topic',
+    'invalid',
+    'subscribe',
+    'unknown',
+    'identity_mismatch',
+    'protocol_rejected',
+  ] as const) {
     const { events, run } = await lab.execute({ type: 'run', deviceId, scenario })
     assert.equal(events[0].ack?.type, 'connack')
-    assert.ok(events.every((d) => d.verified && d.ack && d.ack.code < 128 === (d.expected === 'allow')))
+    assert.ok(
+      events.every((d) => {
+        const accepted =
+          d.ack?.type === 'connack' && d.ack.protocolVersion !== undefined && d.ack.protocolVersion < 5
+            ? d.ack.code === 0
+            : (d.ack?.code ?? 0) < 128
+        return d.verified && d.ack && accepted === (d.expected === 'allow')
+      }),
+    )
     const last = events.at(-1)!
     assert.equal(last.baseline, scenario === 'normal' ? 'allow' : 'deny')
     assert.equal(

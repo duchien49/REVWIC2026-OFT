@@ -10,7 +10,7 @@ import {
 } from '../../../backend/src/dto/contracts'
 import { Replay, RunSummary, RunView, VerdictTrace } from './Trace'
 import { PolicyPreview } from './PolicyPreview'
-import { reasons, scenarioLabels, stateLabel } from '../entities/labels'
+import { reasonExplanation, reasons, scenarioLabels, stateLabel } from '../entities/labels'
 import type { Actions, Dialog } from '../types/ui'
 import { Verdict } from './Decisions'
 import { PlantMap } from './Map'
@@ -44,12 +44,22 @@ function EventInfo({ events }: { events: Decision[] }) {
           {denied} từ chối / {events.length} quyết định
         </span>
       </div>
+      <div className="authorization-flow">
+        <strong>Không có bước duyệt thủ công</strong>
+        <p>Broker tự ra quyết định theo ba cổng:</p>
+        <ol>
+          <li>CONNECT phải dùng MQTT 5, clean session và không khai báo Will.</li>
+          <li>Username phải khớp Client ID; credential và trạng thái thiết bị được kiểm tra.</li>
+          <li>PUBLISH/SUBSCRIBE được xét riêng theo topic và quyền hiện hành.</li>
+        </ol>
+      </div>
       {fleet === 1 && (
         <>
           <div className="row">
             <strong>{reasons[d.reason]}</strong>
             <Verdict result={d.result} />
           </div>
+          <p className="muted">{reasonExplanation(d.reason, d.action)}</p>
           <VerdictTrace event={d} />
           <dl>
             <dt>Quyết định</dt>
@@ -87,16 +97,23 @@ function EventInfo({ events }: { events: Decision[] }) {
       {events.length > 1 && (
         <div className="event-list">
           {events.map((event) => (
-            <div key={event.id} className="row">
-              <code>
-                {event.deviceId} · {event.action.toUpperCase()}
-              </code>
-              <Verdict result={event.result} />
+            <div key={event.id} className="event-decision">
+              <div className="row">
+                <code>
+                  {event.deviceId} · {event.action.toUpperCase()}
+                </code>
+                <Verdict result={event.result} />
+              </div>
+              <strong>{reasons[event.reason]}</strong>
+              <p className="muted">{reasonExplanation(event.reason, event.action)}</p>
             </div>
           ))}
         </div>
       )}
-      <p className="muted">MQTT 5 · QoS 1 · Số bản tin do client giám sát nhận trên localhost.</p>
+      <p className="muted">
+        {d.ack?.protocolVersion === 4 ? 'CONNECT thử bằng MQTT 3.1.1' : 'MQTT 5 · QoS 1'} · Số bản tin do
+        client giám sát nhận trên localhost.
+      </p>
     </>
   )
 }

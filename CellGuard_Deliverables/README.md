@@ -1,6 +1,6 @@
 # CellGuard 5G — bộ tài liệu nghiên cứu và triển khai
 
-**Team 04 · phiên bản 2.3 · rà soát 19/12/2026**
+**Team 04 · phiên bản 2.4 · rà soát 23/12/2026**
 
 **Cơ sở đào tạo:** Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh (UTH). **Lĩnh vực CellGuard:** an ninh mạng và kỹ thuật dữ liệu cho IIoT trong bối cảnh 5G riêng.
 
@@ -28,7 +28,7 @@ Bộ tài liệu chuyển hóa kế hoạch CellGuard thành mục tiêu, lý th
 11. [Tuyên bố AI/IP/dữ liệu](03_So_khao/02_Responsible_AI_IP_Data.md).
 12. [Evidence register](04_Nghien_cuu/01_Evidence_Register.md), [related work](04_Nghien_cuu/02_Related_Work_Matrix.md), [M1/M2 literature review và câu hỏi nghiên cứu](04_Nghien_cuu/03_M1_M2_Literature_Review_va_Question_Matrix.md), [kế hoạch outreach/phỏng vấn](04_Nghien_cuu/04_Outreach_Plan_va_Mau_phong_van.md), [bối cảnh 5G-IIoT Việt Nam](04_Nghien_cuu/05_Vietnam_5G_IIoT_Market_and_Evidence.md).
 13. [Requirements](05_Thiet_ke_ky_thuat/01_Requirements_and_Acceptance.md), [threat model](05_Thiet_ke_ky_thuat/02_Threat_Model.md), [broker ADR](05_Thiet_ke_ky_thuat/03_ADR_001_Broker_and_Enforcement.md), [API contract](05_Thiet_ke_ky_thuat/04_API_Contract.md).
-14. [Scenario matrix](06_Kiem_chung/01_Scenario_Matrix.md) và [demo/Q&A](06_Kiem_chung/02_Demo_Script_va_QA.md).
+14. [Scenario matrix](06_Kiem_chung/01_Scenario_Matrix.md), [demo/Q&A](06_Kiem_chung/02_Demo_Script_va_QA.md), và [kiểm duyệt CONNECT/lý do từ chối](06_Kiem_chung/03_MQTT_CONNECT_Authorization_Review.md).
 15. [Danh mục nguồn và lộ trình đọc](03_So_khao/02_References/Reference_Register.md), [lộ trình đọc](03_So_khao/02_References/Reading_Roadmap.md).
 16. [Snapshot tiến độ M4 Quốc Vinh](01_Vai_tro/Frontend_Simulator_QA_Quoc_Vinh/04_Tien_do_M4_2026-12-19.md).
 

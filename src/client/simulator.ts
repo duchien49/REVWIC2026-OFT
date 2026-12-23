@@ -5,17 +5,25 @@ import type { Acknowledgment, Scenario } from '../backend/src/dto/contracts'
 export interface Job {
   id: string
   password: string
+  username?: string
+  protocolVersion?: 3 | 4 | 5
   scenario: Scenario
   topic: string
   runId: string
 }
 
-export function connectLocal(port: number, id: string, password: string): MqttClient {
+export function connectLocal(
+  port: number,
+  id: string,
+  password: string,
+  username = id,
+  protocolVersion: 3 | 4 | 5 = 5,
+): MqttClient {
   return connect(`mqtt://127.0.0.1:${port}`, {
     clientId: id,
-    username: id,
+    username,
     password,
-    protocolVersion: 5,
+    protocolVersion,
     clean: true,
     connectTimeout: 3000,
     reconnectPeriod: 0,
@@ -25,11 +33,13 @@ export function connectLocal(port: number, id: string, password: string): MqttCl
 
 export function messageCount(scenario: Scenario): number {
   if (scenario === 'burst' || scenario === 'recovery') return labConfig.burstSize
-  return scenario === 'subscribe' || scenario === 'invalid' || scenario === 'unknown' ? 0 : 1
+  return ['subscribe', 'invalid', 'unknown', 'identity_mismatch', 'protocol_rejected'].includes(scenario)
+    ? 0
+    : 1
 }
 
 export function send(port: number, job: Job): Promise<Acknowledgment[]> {
-  const client = connectLocal(port, job.id, job.password)
+  const client = connectLocal(port, job.id, job.password, job.username, job.protocolVersion)
   return new Promise((resolve, reject) => {
     let finished = false
     const acks: Acknowledgment[] = []
@@ -42,8 +52,11 @@ export function send(port: number, job: Job): Promise<Acknowledgment[]> {
       } else if (packet.cmd === 'puback' || packet.cmd === 'connack') {
         acks.push({
           type: packet.cmd,
-          code: packet.reasonCode ?? 0,
+          code:
+            packet.reasonCode ??
+            ('returnCode' in packet && typeof packet.returnCode === 'number' ? packet.returnCode : 0),
           timestamp,
+          ...(packet.cmd === 'connack' ? { protocolVersion: job.protocolVersion ?? 5 } : {}),
           ...(packet.cmd === 'puback' ? { packetId: packet.messageId } : {}),
         })
       }
@@ -54,7 +67,13 @@ export function send(port: number, job: Job): Promise<Acknowledgment[]> {
       finished = true
       clearTimeout(deadline)
       client.end(true)
-      if (error && (acks.at(-1)?.code ?? 0) < 128) reject(error)
+      const ack = acks.at(-1)
+      const accepted = ack
+        ? ack.type === 'connack' && ack.protocolVersion !== undefined && ack.protocolVersion < 5
+          ? ack.code === 0
+          : ack.code < 128
+        : false
+      if (error && (ack ? accepted : true)) reject(error)
       else resolve(acks)
     }
     client.on('error', finish)

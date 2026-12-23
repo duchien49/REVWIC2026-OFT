@@ -30,6 +30,17 @@ test('Verification compares independent label, decision, ACK and delivery', () =
   assert.equal(verified({ ...event, ack: { ...event.ack, code: 135 } }), false)
   assert.equal(verified({ ...event, ack: { ...event.ack, type: 'connack' } }), false)
   assert.equal(verified({ ...event, ack: undefined }), false)
+  assert.equal(
+    verified({
+      ...event,
+      action: 'connect',
+      result: 'deny',
+      expected: 'deny',
+      delivered: false,
+      ack: { type: 'connack', code: 5, protocolVersion: 4, timestamp: '2026-12-21T12:00:00.000Z' },
+    }),
+    true,
+  )
 })
 
 test('Flow classification requires corroboration; time alone does not excuse a burst', () => {

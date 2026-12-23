@@ -12,6 +12,7 @@ export interface Acknowledgment {
   type: 'connack' | 'puback' | 'suback'
   code: number
   timestamp: string
+  protocolVersion?: 3 | 4 | 5
   packetId?: number
 }
 export type Reason =
@@ -19,6 +20,8 @@ export type Reason =
   | 'topic_allowed'
   | 'unknown_device'
   | 'bad_credential'
+  | 'identity_mismatch'
+  | 'protocol_rejected'
   | 'quarantined'
   | 'revoked'
   | 'topic_not_allowed'

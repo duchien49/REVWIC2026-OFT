@@ -446,6 +446,30 @@ dd {
   padding: 8px 4px;
   flex-wrap: wrap;
 }
+.authorization-flow {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--highlight);
+}
+.authorization-flow p {
+  margin: 4px 0;
+}
+.authorization-flow ol {
+  margin: 6px 0 0;
+  padding-left: 22px;
+}
+.event-decision {
+  padding: 6px 4px;
+  border-top: 1px dashed var(--line);
+}
+.event-decision .row {
+  border: 0;
+  padding: 2px 0 5px;
+}
+.event-decision p {
+  margin: 0;
+}
 @keyframes enter {
   from {
     opacity: 0.35;

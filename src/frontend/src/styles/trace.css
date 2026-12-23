@@ -1,0 +1,122 @@
+.trace,
+.replay,
+.run-summary {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  font-size: 13px;
+}
+.trace-stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: var(--rail);
+  border: 1px dashed var(--line);
+  border-radius: var(--box);
+  padding: 12px;
+}
+.trace-stages small {
+  display: block;
+  font: 17px var(--hand);
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+.trace-ok {
+  color: var(--mint);
+}
+.replay-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.replay-controls input[type='range'] {
+  flex: 1;
+  width: 100%;
+  accent-color: var(--accent-ink);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.replay-controls button {
+  white-space: nowrap;
+}
+.run-summary {
+  border-block: 1px dashed var(--line);
+  padding-block: 8px 13px;
+}
+.run-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 15px;
+  padding-block: 12px;
+}
+.run-row p {
+  margin: 2px 0;
+}
+.history-tabs {
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .run-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .run-row .link {
+    justify-self: end;
+  }
+  .run-row .muted {
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .trace-stages {
+    grid-template-columns: 1fr;
+  }
+  .trace-stages div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .trace-stages small {
+    margin: 0;
+  }
+  .replay-controls button {
+    padding: 5px 8px;
+  }
+  .replay-controls .lucide {
+    display: none;
+  }
+  .history-tabs button {
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+}
+.policy-preview summary.link {
+  display: list-item;
+  cursor: pointer;
+  min-height: 30px;
+}
+.policy-preview-body {
+  display: grid;
+  gap: 10px;
+  border-inline-start: 2px dashed var(--line);
+  padding: 10px 0 10px 14px;
+  font-size: 13px;
+}
+.policy-preview-body .tools {
+  justify-content: space-between;
+}
+.policy-preview-flow {
+  overflow-wrap: anywhere;
+}
+dialog:has(.trace),
+dialog:has(.run-summary) {
+  width: min(94%, 650px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.trace-stages strong {
+  font-size: 13px;
+}

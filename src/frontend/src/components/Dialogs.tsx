@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
-import { topicFor, type Alert, type Decision, type Device, type Overview } from '../../../backend/src/dto/contracts'
+import {
+  topicFor,
+  type Alert,
+  type Decision,
+  type Device,
+  type Overview,
+  type Evidence as EvidencePage,
+} from '../../../backend/src/dto/contracts'
+import { Replay, RunSummary, RunView, VerdictTrace } from './Trace'
+import { PolicyPreview } from './PolicyPreview'
 import { reasons, scenarioLabels, stateLabel } from '../entities/labels'
 import type { Actions, Dialog } from '../types/ui'
 import { Verdict } from './Decisions'
@@ -41,6 +50,7 @@ function EventInfo({ events }: { events: Decision[] }) {
             <strong>{reasons[d.reason]}</strong>
             <Verdict result={d.result} />
           </div>
+          <VerdictTrace event={d} />
           <dl>
             <dt>Quyết định</dt>
             <dd>
@@ -97,7 +107,7 @@ function DeviceInfo({ device: d, ctx }: { device: Device; ctx: Props }) {
     execute({ type: 'status', deviceId: d.id, status, version: d.version })
   async function check() {
     const result = await execute({ type: 'run', deviceId: d.id, scenario: 'normal' })
-    if (result) ctx.open({ kind: 'events', events: result.events })
+    if (result) ctx.open({ kind: 'events', events: result.events, run: result.run })
   }
   return (
     <>
@@ -108,6 +118,7 @@ function DeviceInfo({ device: d, ctx }: { device: Device; ctx: Props }) {
         {d.kind} · {stateLabel[d.status]} · Chính sách v{d.version}
       </p>
       <code>{topicFor(d)}</code>
+      <PolicyPreview key={`${d.id}:${d.version}`} device={d} />
       <div className="result-line">
         <strong>Quyền gửi dữ liệu</strong>
         <button
@@ -148,58 +159,55 @@ function DeviceInfo({ device: d, ctx }: { device: Device; ctx: Props }) {
 }
 
 function Evidence({ alert }: { alert: Alert }) {
-  const [events, setEvents] = useState<Decision[]>()
+  const [evidence, setEvidence] = useState<EvidencePage>()
   const [error, setError] = useState(false)
-  const [note, setNote] = useState('')
   useEffect(() => {
     const controller = new AbortController()
-    setEvents(undefined)
+    setEvidence(undefined)
     setError(false)
-    setNote('')
-    const query = new URLSearchParams({
-      deviceId: alert.deviceId,
-      action: 'publish',
-      result: 'allow',
-      limit: '100',
-    })
-    if (alert.windowStartAt) {
-      query.set('from', alert.windowStartAt)
-      query.set('to', alert.timestamp)
-    } else {
-      query.set('runId', alert.runId)
-      setNote('Cảnh báo cũ chưa lưu mốc đầu cửa sổ; bằng chứng chỉ truy vấn trong cùng run và có thể thiếu bản tin từ run trước.')
-    }
     api
-      .history(query, controller.signal)
-      .then((page) => setEvents(page.items.reverse()))
+      .evidence(alert.id, controller.signal)
+      .then((page) => {
+        if (!controller.signal.aborted) setEvidence(page)
+      })
       .catch(() => {
         if (!controller.signal.aborted) setError(true)
       })
     return () => controller.abort()
-  }, [alert])
-  if (!events) return <h2 id="dialog-title">{error ? 'Không tải được bằng chứng.' : 'Đang truy vấn nhật ký…'}</h2>
+  }, [alert.id])
+  if (!evidence)
+    return <h2 id="dialog-title">{error ? 'Không tải được bằng chứng.' : 'Đang truy vấn nhật ký…'}</h2>
+  const events = evidence.items
   return (
     <>
       <h2 id="dialog-title">Bằng chứng cảnh báo · {alert.deviceId}</h2>
-      {note && <p className="note">{note}</p>}
+      {evidence.exact ? (
+        <strong className="trace-ok">
+          {events.length}/{alert.observed} bản tin liên kết theo ID
+        </strong>
+      ) : (
+        <p className="note">
+          Dữ liệu cũ hoặc liên kết thiếu. Danh sách chỉ để tham khảo, không xác nhận tập bản tin gây cảnh báo.
+        </p>
+      )}
       <p className="muted">
         Rule <code>{alert.ruleId}</code> · {alert.observed} publish trong {labConfig.windowMs / 1000} giây ·
         ngưỡng {labConfig.threshold} · trigger {new Date(alert.timestamp).toLocaleString('vi-VN')}
       </p>
-      {alert.windowStartAt && events.length !== alert.observed && (
-        <p className="note" role="status">
-          Đang hiển thị {events.length} quyết định cho phép; cảnh báo ghi nhận observed={alert.observed}. Danh sách
-          bằng chứng trong giao diện giới hạn tối đa 100 quyết định mỗi truy vấn; đối chiếu export JSON đầy đủ nếu
-          số lượng khác nhau.
-        </p>
-      )}
+      <Replay events={events} />
       {events.length ? (
         <ol className="event-list">
           {events.map((event) => (
             <li key={event.id} className="record">
-              <strong>#{event.id} · {event.deviceId}</strong>
-              <div>{new Date(event.timestamp).toLocaleString('vi-VN')} · Run {event.runId}</div>
-              <div><code>{event.topic}</code></div>
+              <strong>
+                #{event.id} · {event.deviceId}
+              </strong>
+              <div>
+                {new Date(event.timestamp).toLocaleString('vi-VN')} · Run {event.runId}
+              </div>
+              <div>
+                <code>{event.topic}</code>
+              </div>
               <div>Publish allowed · delivered={String(event.delivered)}</div>
             </li>
           ))}
@@ -299,6 +307,8 @@ export function Dialogs(ctx: Props) {
         <X />
       </button>
       {current.kind === 'events' && <EventInfo events={current.events} />}
+      {current.kind === 'events' && current.run && <RunSummary run={current.run} />}
+      {current.kind === 'run' && <RunView id={current.id} />}
       {current.kind === 'evidence' && <Evidence alert={current.alert} />}
       {current.kind === 'events' &&
         current.events.length > 0 &&

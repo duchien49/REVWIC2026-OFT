@@ -1,0 +1,38 @@
+.workspace .lab-strip {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.lab-sync {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-left: auto;
+}
+.lab-sync time {
+  color: var(--ink);
+}
+.lab-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 16px;
+  background: var(--paper);
+  color: var(--mint);
+  border: 1.6px dashed currentColor;
+  border-radius: var(--box);
+}
+.lab-feedback .icon {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.lab-feedback,
+.workspace [role='alert'] {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .lab-sync {
+    flex-basis: 100%;
+    padding-left: 35px;
+  }
+}

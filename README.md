@@ -23,6 +23,7 @@ Mở `http://127.0.0.1:3000/rev-wic` để xem bản tổng quan, vai trò 5G, t
 2. Chạy gửi vượt tần suất. Trong **Cảnh báo**, mở bằng chứng, chọn quản lý xe, cách ly và kiểm tra ngay. Khôi phục và kiểm tra lại. Xác nhận cảnh báo là thao tác riêng.
 3. Trong **Thiết bị**, đăng ký `GW-42`, tắt quyền gửi và kiểm tra. Quản trị viên có thể tra trạng thái trước/sau ở **Nhật ký → Quản trị**.
 4. Chạy **Đội xe** 30, 50 hoặc 100 client, xem **Đánh giá** và xuất JSON. Số quyết định bao gồm cả CONNECT, không phải số bản tin. Sơ đồ chỉ minh họa ba xe, không đo vị trí.
+5. So sánh **Gửi vượt tần suất** và **Gửi bù sau gián đoạn** trên hai xe khác nhau. Mở **Cảnh báo → Xem bằng chứng → Phát lại** hoặc **Nhật ký → Lượt chạy** để tải JSON từng lượt. **Đánh giá → Thí nghiệm mạng** chạy đối chứng ngoại tuyến theo seed, không phải đo Wi-Fi/5G thực tế.
 
 ## Cấu trúc
 
@@ -41,6 +42,7 @@ npm test
 npm run build
 npm run test:e2e
 npm run demo wrong_topic
+npm run demo recovery
 npm run demo 100
 ```
 

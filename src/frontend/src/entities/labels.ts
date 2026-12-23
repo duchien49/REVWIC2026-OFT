@@ -1,4 +1,20 @@
-import type { Device, Reason, Scenario } from '../../../backend/src/dto/contracts'
+import type { Device, Reason, Scenario, RunRecord } from '../../../backend/src/dto/contracts'
+import type { FlowKind } from '../../../backend/src/services/context'
+
+export const flowLabel: Record<FlowKind, string> = {
+  normal: 'Trong ngưỡng',
+  burst: 'Phát sinh dồn dập',
+  recovery: 'Có dấu hiệu gửi bù',
+  unknown: 'Chưa đủ ngữ cảnh',
+}
+
+export const runLabel: Record<RunRecord['status'], string> = {
+  running: 'Đang chạy',
+  completed: 'Hoàn tất',
+  terminated_early: 'Dừng sớm',
+  failed: 'Thất bại',
+  interrupted: 'Gián đoạn',
+}
 
 export const scenarioLabels: Record<Scenario, string> = {
   normal: 'Gửi dữ liệu hợp lệ',
@@ -7,6 +23,7 @@ export const scenarioLabels: Record<Scenario, string> = {
   invalid: 'Sai thông tin xác thực',
   unknown: 'Thiết bị chưa đăng ký',
   burst: 'Gửi vượt tần suất',
+  recovery: 'Gửi bù sau gián đoạn (mô phỏng)',
 }
 export const reasons: Record<Reason, string> = {
   authenticated: 'Xác thực thành công',

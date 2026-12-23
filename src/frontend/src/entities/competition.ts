@@ -46,7 +46,7 @@ export const criteria = [
   ],
   [
     'Giải pháp kỹ thuật và vai trò 5G',
-    'Đã chạy kiểm soát MQTT. Cần đánh giá chuyển vùng và mất kết nối trên cùng tuyến AGV; thời gian xét quyền không phải độ trễ mạng.',
+    'Prototype mô phỏng MQTT trên localhost. Cần xác nhận kết quả từng lượt và đánh giá chuyển vùng, mất kết nối trên cùng tuyến AGV; thời gian xét quyền không phải độ trễ mạng.',
   ],
   [
     'Sáng tạo và nguyên bản',

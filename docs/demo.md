@@ -1,5 +1,62 @@
 # CellGuard 5G · Hướng dẫn báo cáo
 
+## Chạy demo trên Windows
+
+### Điều kiện cần
+
+- Node.js **24.15 trở lên** và npm; tải Node.js cho Windows từ [trang chính thức](https://nodejs.org/), sau đó mở terminal mới.
+- Mã nguồn dự án tại `D:\REVWIC2026-OFT`.
+- Không cần cài Python, Docker, MQTTX, Mosquitto, EMQX hoặc broker riêng cho demo web.
+
+Kiểm tra công cụ và cài dependency đúng lockfile:
+
+```powershell
+node --version
+npm --version
+cd D:\REVWIC2026-OFT
+npm ci
+```
+
+Node phải đáp ứng `>=24.15`. `npm ci` chỉ cần chạy lại khi mới cài dependencies hoặc lockfile thay đổi.
+
+### Khởi động phiên quay sạch
+
+Mở PowerShell tại `D:\REVWIC2026-OFT` và chạy:
+
+```powershell
+$env:CELLGUARD_DB = ':memory:'
+$env:NEXT_TELEMETRY_DISABLED = '1'
+npm run dev
+```
+
+Chờ dòng `Ready`, rồi mở `http://127.0.0.1:3000`. `:memory:` giữ dữ liệu lab trong RAM và không ghi thêm vào `cellguard.sqlite3` đang có. Không chạy một bản server thứ hai nếu cổng 3000 đã mở. Khi kết thúc, quay lại terminal và nhấn `Ctrl+C`.
+
+Nếu không muốn mất dữ liệu sau khi đóng app, bỏ dòng `CELLGUARD_DB = ':memory:'`; ứng dụng sẽ dùng `cellguard.sqlite3` trong thư mục dự án. Đối với video, dùng phiên RAM để mỗi lần quay bắt đầu lại từ trạng thái sạch.
+
+### Kịch bản quay video 2 phút 30 giây
+
+1. **0:00–0:20 — Giới thiệu.** Hiện dashboard và nói rõ đây là testbed MQTT tổng hợp chạy trên localhost, không phải mạng 5G thật.
+2. **0:20–0:45 — Kết quả hợp lệ.** Chọn `AGV-01`, scenario `Gửi dữ liệu hợp lệ`, nhấn **Chạy kịch bản**. Chỉ ra quyết định `allow` và số telemetry observer nhận.
+3. **0:45–1:15 — Quyền theo topic.** Chọn `Gửi sai topic`, chạy scenario. Mở chi tiết và chỉ ra CONNECT được phép, PUBLISH bị từ chối với `topic_not_allowed`, topic sai và 0 bản tin nhận.
+4. **1:15–1:45 — Cảnh báo tần suất.** Chọn `Gửi vượt tần suất`, chạy. Chỉ ra 8 publish được cho phép trong 3 giây; cảnh báo được tạo khi số đếm vượt ngưỡng 5.
+5. **1:45–2:15 — Truy vết bằng chứng.** Mở **Cảnh báo → Xem bằng chứng**; chỉ ra rule ID, observed, threshold, thời gian, decision IDs, run ID, topic và `delivered=true`.
+6. **2:15–2:30 — Kết thúc.** Nêu giới hạn loopback và mở **Xuất dữ liệu** nếu video còn thời gian. Không gọi alert là phát hiện tấn công và không gọi latency của hàm policy là độ trễ 5G.
+
+### Chuẩn bị ghi hình
+
+- Mở trình duyệt toàn màn hình tại `http://127.0.0.1:3000`, đóng tab không liên quan và tắt thông báo xuất hiện trong video.
+- Đặt cửa sổ đủ rộng để thấy nội dung bảng; tăng zoom trình duyệt nếu chữ nhỏ.
+- Dùng dữ liệu mô phỏng mặc định. Không nhập thông tin thật, credential hoặc dữ liệu cá nhân.
+- Ghi lời thuyết minh bằng mô tả đúng điều đang thấy; giữ lại lỗi hoặc lệch kết quả để báo nhóm, không sửa số liệu trong video.
+- Nếu cần lưu JSON: nhấn **Xuất dữ liệu** trên dashboard hoặc chạy trong terminal thứ hai:
+
+```powershell
+New-Item -ItemType Directory -Force .\qa-evidence | Out-Null
+Invoke-WebRequest -Uri 'http://127.0.0.1:3000/api/lab?view=export' -OutFile '.\qa-evidence\cellguard-lab.json'
+```
+
+Ghi commit, Node/OS, thời điểm quay, scenario và run IDs vào QA record. Export chưa tự ghi CPU/RAM, repetitions hay transport.
+
 Trang `/rev-wic` là bản đối chiếu nội bộ, không phải biểu mẫu nộp. Căn cứ [Đề án WIC-2026](https://revwic.vn/uploads/docs/202612-21067c58-de-an-wic-2026.pdf) §3.2–3.3, §4–6 và [các biểu mẫu của BTC](https://revwic.vn/#dang-ky), đối chiếu 18/12/2026. Google Form yêu cầu đăng nhập khi kiểm tra. Không suy luận định dạng upload từ bản thảo Markdown.
 
 ## Thuyết trình ngắn

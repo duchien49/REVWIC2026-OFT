@@ -1,0 +1,12 @@
+D:\REVWIC2026-OFT\CellGuard_Deliverables\05_Thiet_ke_ky_thuat\01_Requirements_and_Acceptance.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\05_Thiet_ke_ky_thuat\02_Threat_Model.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\05_Thiet_ke_ky_thuat\03_ADR_001_Broker_and_Enforcement.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\05_Thiet_ke_ky_thuat\04_API_Contract.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\05_Thiet_ke_ky_thuat\06_API_Contract_Actual.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\06_Kiem_chung\01_Scenario_Matrix.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\06_Kiem_chung\02_Demo_Script_va_QA.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\06_Kiem_chung\03_MQTT_CONNECT_Authorization_Review.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\07_Ho_so_du_thi\01_Thuyet_minh_y_tuong.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\07_Ho_so_du_thi\02_Submission_Checklist.md
+D:\REVWIC2026-OFT\CellGuard_Deliverables\07_Ho_so_du_thi\README.md
+D:\REVWIC2026-OFT\docs\demo.md
